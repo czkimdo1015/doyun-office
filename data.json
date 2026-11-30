@@ -1,0 +1,163 @@
+{
+  "generated_at": "2026-11-30T15:39:34+09:00",
+  "today": "2026-11-30",
+  "pickle_line": "도굥 8건·팝킷 7건 발행 완료! 내일 대기 원고 4편 준비됐어요.",
+  "owner": "도윤 님",
+  "channels": [
+    {
+      "id": "doyykim",
+      "name": "도굥의 경제노트",
+      "handle": "blog.naver.com/doyykim",
+      "theme": "경제 · 부동산 · 세금",
+      "accent": "green",
+      "url": "https://blog.naver.com/doyykim",
+      "today_count": 8,
+      "post_label": "오늘 8편",
+      "posts": [
+        {
+          "time": "15:10",
+          "title": "\"소득 없는데 건보료 월 7만원 올랐다\".. 58세 은퇴 뒤 폭탄 피하는 법, 신청 기한 2개월",
+          "url": "https://blog.naver.com/doyykim/224497073828"
+        },
+        {
+          "time": "13:50",
+          "title": "\"합의는 어렵지 않을까\".. 12월 2일 정년연장 마지막 회의, 60세 퇴직 땐 공백 3~5년",
+          "url": "https://blog.naver.com/doyykim/224497072970"
+        },
+        {
+          "time": "12:40",
+          "title": "\"1억 넣으면 매달 167만원?\".. 월배당 ETF 숫자의 함정, 세후 이 정도라고?",
+          "url": "https://blog.naver.com/doyykim/224497072216"
+        },
+        {
+          "time": "11:20",
+          "title": "\"100만 원이 70만 원 된다\".. 1969년생 5년 조기수령이 손해인 이유, 분기점 76세 8개월",
+          "url": "https://blog.naver.com/doyykim/224497071437"
+        },
+        {
+          "time": "10:10",
+          "title": "\"최소 1000만 명이 주식으로 고통\".. 코스피 9,385에서 4,915로 47.6% 빠진 올해",
+          "url": "https://blog.naver.com/doyykim/224497070659"
+        }
+      ],
+      "pending": [
+        {
+          "name": "12월 1일 · 달라지는 것",
+          "when": "12/01"
+        },
+        {
+          "name": "12월 물가 2.7% 전망",
+          "when": "12/01"
+        },
+        {
+          "name": "제조업 일자리 6분기 감소",
+          "when": "12/01"
+        },
+        {
+          "name": "서울 집값 전망 100 붕괴",
+          "when": "11/30"
+        }
+      ],
+      "pending_count": 4
+    },
+    {
+      "id": "doyy_k_",
+      "name": "팝킷 PopKit",
+      "handle": "blog.naver.com/doyy_k_",
+      "theme": "연예 · 패션 · 뷰티",
+      "accent": "pink",
+      "url": "https://blog.naver.com/doyy_k_",
+      "today_count": 7,
+      "post_label": "오늘 7편",
+      "posts": [
+        {
+          "time": "14:20",
+          "title": "같은 블랙인데 완전 달랐다.. 34세 고아성 vs 30세 문가영 드레스",
+          "url": "https://blog.naver.com/doyy_k_/224497095332"
+        },
+        {
+          "time": "13:00",
+          "title": "\"새로운 포즈\".. 레깅스에 구두인데 은근 멋진 여배우의 공항룩",
+          "url": "https://blog.naver.com/doyy_k_/224497094516"
+        },
+        {
+          "time": "11:30",
+          "title": "\"청첩장부터 이렇게 독특해?\" 환승연애 1호 부부 민영♥주휘 결혼",
+          "url": "https://blog.naver.com/doyy_k_/224497093791"
+        },
+        {
+          "time": "10:00",
+          "title": "\"빌런들이 벌을 하나도 안 받네\".. 재혼황후 결말에 남은 떡밥 5가지",
+          "url": "https://blog.naver.com/doyy_k_/224497093245"
+        },
+        {
+          "time": "08:40",
+          "title": "\"관념적 170cm\".. 실제 키 161cm 여배우가 입은 흰 미니원피스",
+          "url": "https://blog.naver.com/doyy_k_/224497092330"
+        }
+      ],
+      "pending": [
+        {
+          "name": "곽시양·유지애 결혼식 영상",
+          "when": "12/01"
+        },
+        {
+          "name": "100일의 거짓말 종영",
+          "when": "11/30"
+        },
+        {
+          "name": "보검매직컬2 · 고경표",
+          "when": "11/30"
+        },
+        {
+          "name": "갓세븐 마크 결혼",
+          "when": "11/30"
+        }
+      ],
+      "pending_count": 4
+    }
+  ],
+  "planned": {
+    "id": "health",
+    "name": "3번 건강 블로그",
+    "theme": "건강 단일 테마",
+    "open_date": "2026-12-22",
+    "open_date_label": "12/22 개설 예정",
+    "notes": [
+      "건강 단일 테마로 운영 예정",
+      "개설과 함께 팝킷 애드포스트 신청"
+    ]
+  },
+  "schedule": [
+    {
+      "date": "12/01",
+      "time": "",
+      "label": "도굥·팝킷 하루 4편 · 3시간 간격 페이스 적용",
+      "days_left": 1
+    },
+    {
+      "date": "12/02",
+      "time": "",
+      "label": "출처 줄 생략 · 팝킷 GIF/셀럽패션 메인 · 쇼커 1편씩",
+      "days_left": 2
+    },
+    {
+      "date": "12/04",
+      "time": "09:30",
+      "label": "도굥·팝킷 4일 홈판 테스트 점검",
+      "days_left": 4
+    },
+    {
+      "date": "12/22",
+      "time": "09:00",
+      "label": "3번 블로그 개설 & 팝킷 애드포스트 신청",
+      "days_left": 22
+    },
+    {
+      "date": "2027-01-04",
+      "time": "09:00",
+      "label": "주조기능장 필기 접수 알림 (접수 1/5~1/8)",
+      "days_left": 35
+    }
+  ]
+}
