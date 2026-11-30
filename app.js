@@ -227,8 +227,16 @@
       .map((s) => {
         const dd = dday(s.date, d.today);
         const soon = /^D-[0-3]$|^오늘$|^내일$/.test(dd);
+        let dateText = s.date;
+        let note = s.time || "";
+        const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.date || "");
+        if (iso) {
+          dateText = `${Number(iso[2])}/${iso[3]}`;
+          const baseYear = new Date(d.today).getFullYear();
+          if (String(baseYear) !== iso[1]) note = [iso[1], s.time].filter(Boolean).join(" · ");
+        }
         return `<li class="${soon ? "soon" : ""}">
-          <span class="tl-date">${esc(s.date)}${s.time ? `<em>${esc(s.time)}</em>` : ""}</span>
+          <span class="tl-date">${esc(dateText)}${note ? `<em>${esc(note)}</em>` : ""}</span>
           <span class="tl-body"><span class="tl-label">${esc(s.label)}</span></span>
           <span class="tl-dday">${esc(dd)}</span>
         </li>`;
@@ -236,8 +244,12 @@
       .join("");
     box.innerHTML = `<ul class="tl">${rows || `<li class="loading-note">등록된 일정이 없어요.</li>`}</ul>`;
     const next = items[0];
-    $("#scheduleNote").textContent = next ? `다음 · ${next.date} ${next.label}`.slice(0, 34) : "";
-    $("#scheduleNote").textContent = next ? `다음 ${next.date}` : "";
+    let nextText = "";
+    if (next) {
+      const iso = /^\d{4}-(\d{2})-(\d{2})$/.exec(next.date || "");
+      nextText = `다음 ${iso ? `${Number(iso[1])}/${iso[2]}` : next.date}`;
+    }
+    $("#scheduleNote").textContent = nextText;
   }
 
   function render(d) {
