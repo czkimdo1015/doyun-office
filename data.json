@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-30T15:39:34+09:00",
-  "today": "2026-11-30",
-  "pickle_line": "도굥 8건·팝킷 7건 발행 완료! 내일 대기 원고 4편 준비됐어요.",
+  "generated_at": "2026-12-01T09:05:57+09:00",
+  "today": "2026-12-01",
+  "pickle_line": "도굥 1편·팝킷 1편 발행 완료! 오늘 남은 대기 원고 6편(도굥 3·팝킷 3)이에요.",
   "owner": "도윤 님",
   "channels": [
     {
@@ -11,9 +11,24 @@
       "theme": "경제 · 부동산 · 세금",
       "accent": "green",
       "url": "https://blog.naver.com/doyykim",
-      "today_count": 8,
-      "post_label": "오늘 8편",
+      "today_count": 1,
+      "post_label": "오늘 1편",
       "posts": [
+        {
+          "time": "07:45",
+          "title": "청소년 교통비 20% 돌려준다는데.. 12월 1일부터 달라지는 것들",
+          "url": "https://blog.naver.com/doyykim/224499218618"
+        },
+        {
+          "time": "18:10",
+          "title": "\"놀면서 월 300만원 받아요\".. 가상 사례 1968년생 연금 135만→218만 된 3가지 이유",
+          "url": "https://blog.naver.com/doyykim/224497076430"
+        },
+        {
+          "time": "17:10",
+          "title": "\"월급 200만원도 35만원 받는다\".. 기초연금 기준액 247만원, 탈락했다면 다시 계산해 보세요",
+          "url": "https://blog.naver.com/doyykim/224497075961"
+        },
         {
           "time": "15:10",
           "title": "\"소득 없는데 건보료 월 7만원 올랐다\".. 58세 은퇴 뒤 폭탄 피하는 법, 신청 기한 2개월",
@@ -23,42 +38,23 @@
           "time": "13:50",
           "title": "\"합의는 어렵지 않을까\".. 12월 2일 정년연장 마지막 회의, 60세 퇴직 땐 공백 3~5년",
           "url": "https://blog.naver.com/doyykim/224497072970"
-        },
-        {
-          "time": "12:40",
-          "title": "\"1억 넣으면 매달 167만원?\".. 월배당 ETF 숫자의 함정, 세후 이 정도라고?",
-          "url": "https://blog.naver.com/doyykim/224497072216"
-        },
-        {
-          "time": "11:20",
-          "title": "\"100만 원이 70만 원 된다\".. 1969년생 5년 조기수령이 손해인 이유, 분기점 76세 8개월",
-          "url": "https://blog.naver.com/doyykim/224497071437"
-        },
-        {
-          "time": "10:10",
-          "title": "\"최소 1000만 명이 주식으로 고통\".. 코스피 9,385에서 4,915로 47.6% 빠진 올해",
-          "url": "https://blog.naver.com/doyykim/224497070659"
         }
       ],
       "pending": [
         {
-          "name": "12월 1일 · 달라지는 것",
+          "name": "서울 집값 전망 100 붕괴",
           "when": "12/01"
         },
         {
-          "name": "12월 물가 2.7% 전망",
+          "name": "11월 물가 2.7% 전망",
           "when": "12/01"
         },
         {
           "name": "제조업 일자리 6분기 감소",
           "when": "12/01"
-        },
-        {
-          "name": "서울 집값 전망 100 붕괴",
-          "when": "11/30"
         }
       ],
-      "pending_count": 4
+      "pending_count": 3
     },
     {
       "id": "doyy_k_",
@@ -67,33 +63,33 @@
       "theme": "연예 · 패션 · 뷰티",
       "accent": "pink",
       "url": "https://blog.naver.com/doyy_k_",
-      "today_count": 7,
-      "post_label": "오늘 7편",
+      "today_count": 1,
+      "post_label": "오늘 1편",
       "posts": [
+        {
+          "time": "07:46",
+          "title": "\"정말 소중한 사람이 있습니다\"..갓세븐 마크, 손편지로 결혼 발표",
+          "url": "https://blog.naver.com/doyy_k_/224499219740"
+        },
+        {
+          "time": "18:40",
+          "title": "\"셀카도 화보가 된다\".. 44세 송혜교 단발 화이트 드레스의 정체",
+          "url": "https://blog.naver.com/doyy_k_/224497098929"
+        },
+        {
+          "time": "17:30",
+          "title": "\"욕먹을 준비 충분히 했다\".. 10년 만에 온 엄마 역 여배우의 고백",
+          "url": "https://blog.naver.com/doyy_k_/224497098128"
+        },
+        {
+          "time": "16:40",
+          "title": "\"반전 드레스에 수줍은 레드카펫\".. 조이현이 이렇게 달라진 이유",
+          "url": "https://blog.naver.com/doyy_k_/224497096326"
+        },
         {
           "time": "14:20",
           "title": "같은 블랙인데 완전 달랐다.. 34세 고아성 vs 30세 문가영 드레스",
           "url": "https://blog.naver.com/doyy_k_/224497095332"
-        },
-        {
-          "time": "13:00",
-          "title": "\"새로운 포즈\".. 레깅스에 구두인데 은근 멋진 여배우의 공항룩",
-          "url": "https://blog.naver.com/doyy_k_/224497094516"
-        },
-        {
-          "time": "11:30",
-          "title": "\"청첩장부터 이렇게 독특해?\" 환승연애 1호 부부 민영♥주휘 결혼",
-          "url": "https://blog.naver.com/doyy_k_/224497093791"
-        },
-        {
-          "time": "10:00",
-          "title": "\"빌런들이 벌을 하나도 안 받네\".. 재혼황후 결말에 남은 떡밥 5가지",
-          "url": "https://blog.naver.com/doyy_k_/224497093245"
-        },
-        {
-          "time": "08:40",
-          "title": "\"관념적 170cm\".. 실제 키 161cm 여배우가 입은 흰 미니원피스",
-          "url": "https://blog.naver.com/doyy_k_/224497092330"
         }
       ],
       "pending": [
@@ -102,19 +98,15 @@
           "when": "12/01"
         },
         {
-          "name": "100일의 거짓말 종영",
-          "when": "11/30"
-        },
-        {
           "name": "보검매직컬2 · 고경표",
-          "when": "11/30"
+          "when": "12/01"
         },
         {
-          "name": "갓세븐 마크 결혼",
-          "when": "11/30"
+          "name": "100일의 거짓말 종영",
+          "when": "12/01"
         }
       ],
-      "pending_count": 4
+      "pending_count": 3
     }
   ],
   "planned": {
