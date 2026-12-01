@@ -86,10 +86,13 @@ def main() -> int:
     dog = next((c for c in data.get("channels", []) if c.get("id") == "doyykim"), None)
     pop = next((c for c in data.get("channels", []) if c.get("id") == "doyy_k_"), None)
     if dog and pop:
-        tomorrow = [p for c in (dog, pop) for p in c.get("pending", []) if p.get("when") == "12/01"]
+        tomorrow_label = (today + timedelta(days=1)).strftime("%m/%d")
+        today_label = today.strftime("%m/%d")
+        tomorrow = [p for c in (dog, pop) for p in c.get("pending", []) if p.get("when") == tomorrow_label]
+        today_left = [p for c in (dog, pop) for p in c.get("pending", []) if p.get("when") == today_label]
         data["pickle_line"] = (
             f"도굥 {dog.get('today_count', 0)}건·팝킷 {pop.get('today_count', 0)}건 발행 완료! "
-            f"내일 대기 원고 {len(tomorrow)}편 준비됐어요."
+            f"오늘 아직 {len(today_left)}편 남았고, {tomorrow_label} 대기 원고 {len(tomorrow)}편 준비됐어요."
         )
 
     out = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
