@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-01T09:54:44+09:00",
+  "generated_at": "2026-12-01T14:06:42+09:00",
   "today": "2026-12-01",
-  "pickle_line": "12/02 발행용 8편 원고를 드라이브에 올렸어요. 팝킷 4번은 함익병 대신 제니 레드드레스 글로 바꿨어요.",
+  "pickle_line": "도굥 2건·팝킷 2건 발행 완료! 오늘 아직 5편 남았고, 12/02 대기 원고 7편 준비됐어요.",
   "owner": "도윤 님",
   "channels": [
     {
@@ -11,9 +11,14 @@
       "theme": "경제 · 부동산 · 세금",
       "accent": "green",
       "url": "https://blog.naver.com/doyykim",
-      "today_count": 1,
-      "post_label": "오늘 1편",
+      "today_count": 2,
+      "post_label": "오늘 2편",
       "posts": [
+        {
+          "time": "12:22",
+          "title": "서울 집값 전망 100 붕괴.. 강남 하락에 내 집값은 왜 올랐나",
+          "url": "https://blog.naver.com/doyykim/224499556617"
+        },
         {
           "time": "07:45",
           "title": "청소년 교통비 20% 돌려준다는데.. 12월 1일부터 달라지는 것들",
@@ -33,18 +38,9 @@
           "time": "15:10",
           "title": "\"소득 없는데 건보료 월 7만원 올랐다\".. 58세 은퇴 뒤 폭탄 피하는 법, 신청 기한 2개월",
           "url": "https://blog.naver.com/doyykim/224497073828"
-        },
-        {
-          "time": "13:50",
-          "title": "\"합의는 어렵지 않을까\".. 12월 2일 정년연장 마지막 회의, 60세 퇴직 땐 공백 3~5년",
-          "url": "https://blog.naver.com/doyykim/224497072970"
         }
       ],
       "pending": [
-        {
-          "name": "서울 집값 전망 100 붕괴",
-          "when": "12/01"
-        },
         {
           "name": "11월 물가 2.7% 전망",
           "when": "12/01"
@@ -70,7 +66,7 @@
           "when": "12/02"
         }
       ],
-      "pending_count": 7
+      "pending_count": 6
     },
     {
       "id": "doyy_k_",
@@ -79,9 +75,14 @@
       "theme": "연예 · 패션 · 뷰티",
       "accent": "pink",
       "url": "https://blog.naver.com/doyy_k_",
-      "today_count": 1,
-      "post_label": "오늘 1편",
+      "today_count": 2,
+      "post_label": "오늘 2편",
       "posts": [
+        {
+          "time": "12:23",
+          "title": "\"산타걸 변신\"..카리나 하루 만에 의상 바뀐 이유, 퍼 하나로 달라졌다",
+          "url": "https://blog.naver.com/doyy_k_/224499558755"
+        },
         {
           "time": "07:46",
           "title": "\"정말 소중한 사람이 있습니다\"..갓세븐 마크, 손편지로 결혼 발표",
@@ -101,11 +102,6 @@
           "time": "16:40",
           "title": "\"반전 드레스에 수줍은 레드카펫\".. 조이현이 이렇게 달라진 이유",
           "url": "https://blog.naver.com/doyy_k_/224497096326"
-        },
-        {
-          "time": "14:20",
-          "title": "같은 블랙인데 완전 달랐다.. 34세 고아성 vs 30세 문가영 드레스",
-          "url": "https://blog.naver.com/doyy_k_/224497095332"
         }
       ],
       "pending": [
@@ -122,10 +118,6 @@
           "when": "12/01"
         },
         {
-          "name": "카리나 산타걸 변신",
-          "when": "12/02"
-        },
-        {
           "name": "자라 세일 · 컬러 협업",
           "when": "12/02"
         },
@@ -138,7 +130,7 @@
           "when": "12/02"
         }
       ],
-      "pending_count": 7
+      "pending_count": 6
     }
   ],
   "planned": {
