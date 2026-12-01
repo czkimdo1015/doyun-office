@@ -1,175 +1,163 @@
 {
- "generated_at": "2026-12-01T18:13:49+09:00",
- "today": "2026-12-01",
- "pickle_line": "12/02 도굥 대기 원고 5편 준비 완료! 새 기준 4편 + 이윤진 편, 오늘 발행분은 그대로예요.",
- "owner": "도윤 님",
- "channels": [
-  {
-   "id": "doyykim",
-   "name": "도굥의 경제노트",
-   "handle": "blog.naver.com/doyykim",
-   "theme": "경제 · 부동산 · 세금",
-   "accent": "green",
-   "url": "https://blog.naver.com/doyykim",
-   "today_count": 2,
-   "post_label": "오늘 2편",
-   "posts": [
+  "generated_at": "2026-12-01T21:05:47+09:00",
+  "today": "2026-12-01",
+  "pickle_line": "오늘 도굥 4편·팝킷 4편 모두 발행 완료! 12/02 원고는 도굥 4편·팝킷 3편 준비됐고, 팝킷 보검매직컬2 편은 아직 대기 중이에요.",
+  "owner": "도윤 님",
+  "channels": [
     {
-     "time": "12:22",
-     "title": "서울 집값 전망 100 붕괴.. 강남 하락에 내 집값은 왜 올랐나",
-     "url": "https://blog.naver.com/doyykim/224499556617"
+      "id": "doyykim",
+      "name": "도굥의 경제노트",
+      "handle": "blog.naver.com/doyykim",
+      "theme": "경제 · 부동산 · 세금",
+      "accent": "green",
+      "url": "https://blog.naver.com/doyykim",
+      "today_count": 4,
+      "post_label": "오늘 4편",
+      "posts": [
+        {
+          "time": "20:21",
+          "title": "종부세 6,000만원에 고지서 구긴 김우리.. 1주택 12억이면 안 냈다",
+          "url": "https://blog.naver.com/doyykim/224500198204"
+        },
+        {
+          "time": "16:37",
+          "title": "공장이 비운 자리, 요양원이 채웠다.. 제조업 일자리 6분기 연속 감소",
+          "url": "https://blog.naver.com/doyykim/224499921268"
+        },
+        {
+          "time": "12:22",
+          "title": "서울 집값 전망 100 붕괴.. 강남 하락에 내 집값은 왜 올랐나",
+          "url": "https://blog.naver.com/doyykim/224499556617"
+        },
+        {
+          "time": "07:45",
+          "title": "청소년 교통비 20% 돌려준다는데.. 12월 1일부터 달라지는 것들",
+          "url": "https://blog.naver.com/doyykim/224499218618"
+        },
+        {
+          "time": "18:10",
+          "title": "\"놀면서 월 300만원 받아요\".. 가상 사례 1968년생 연금 135만→218만 된 3가지 이유",
+          "url": "https://blog.naver.com/doyykim/224497076430"
+        }
+      ],
+      "pending": [
+        {
+          "name": "이윤진 압구정 매입설 정정",
+          "when": "12/02"
+        },
+        {
+          "name": "서울 전세 월세 70% · 아파트 53%",
+          "when": "12/02"
+        },
+        {
+          "name": "소상공인 바우처 25만원 · 12/18 마감",
+          "when": "12/02"
+        },
+        {
+          "name": "엔저 829원 · 일본 여행 엔화",
+          "when": "12/02"
+        }
+      ],
+      "pending_count": 4
     },
     {
-     "time": "07:45",
-     "title": "청소년 교통비 20% 돌려준다는데.. 12월 1일부터 달라지는 것들",
-     "url": "https://blog.naver.com/doyykim/224499218618"
-    },
-    {
-     "time": "18:10",
-     "title": "\"놀면서 월 300만원 받아요\".. 가상 사례 1968년생 연금 135만→218만 된 3가지 이유",
-     "url": "https://blog.naver.com/doyykim/224497076430"
-    },
-    {
-     "time": "17:10",
-     "title": "\"월급 200만원도 35만원 받는다\".. 기초연금 기준액 247만원, 탈락했다면 다시 계산해 보세요",
-     "url": "https://blog.naver.com/doyykim/224497075961"
-    },
-    {
-     "time": "15:10",
-     "title": "\"소득 없는데 건보료 월 7만원 올랐다\".. 58세 은퇴 뒤 폭탄 피하는 법, 신청 기한 2개월",
-     "url": "https://blog.naver.com/doyykim/224497073828"
+      "id": "doyy_k_",
+      "name": "팝킷 PopKit",
+      "handle": "blog.naver.com/doyy_k_",
+      "theme": "연예 · 패션 · 뷰티",
+      "accent": "pink",
+      "url": "https://blog.naver.com/doyy_k_",
+      "today_count": 4,
+      "post_label": "오늘 4편",
+      "posts": [
+        {
+          "time": "20:20",
+          "title": "\"예쁘게 잘 살겠습니다\"..곽시양♥유지애, 결혼 하루 만에 공개된 본식",
+          "url": "https://blog.naver.com/doyy_k_/224500197654"
+        },
+        {
+          "time": "16:38",
+          "title": "\"결국 우리가 이길 거야\"..100일의 거짓말 14.3% 자체 최고 종영",
+          "url": "https://blog.naver.com/doyy_k_/224499922327"
+        },
+        {
+          "time": "12:23",
+          "title": "\"산타걸 변신\"..카리나 하루 만에 의상 바뀐 이유, 퍼 하나로 달라졌다",
+          "url": "https://blog.naver.com/doyy_k_/224499558755"
+        },
+        {
+          "time": "07:46",
+          "title": "\"정말 소중한 사람이 있습니다\"..갓세븐 마크, 손편지로 결혼 발표",
+          "url": "https://blog.naver.com/doyy_k_/224499219740"
+        },
+        {
+          "time": "18:40",
+          "title": "\"셀카도 화보가 된다\".. 44세 송혜교 단발 화이트 드레스의 정체",
+          "url": "https://blog.naver.com/doyy_k_/224497098929"
+        }
+      ],
+      "pending": [
+        {
+          "name": "보검매직컬2 · 고경표",
+          "when": "12/01"
+        },
+        {
+          "name": "자라 세일 · 컬러 협업",
+          "when": "12/02"
+        },
+        {
+          "name": "손태영 사계절 운동화",
+          "when": "12/02"
+        },
+        {
+          "name": "제니 레드드레스 · 킴 카다시안",
+          "when": "12/02"
+        }
+      ],
+      "pending_count": 4
     }
-   ],
-   "pending": [
-    {
-     "name": "이윤진 압구정 매입설 정정",
-     "when": "12/02"
-    },
-    {
-     "name": "종부세 김우리 · 1주택 12억 공제",
-     "when": "12/02"
-    },
-    {
-     "name": "서울 전세 월세 70% · 아파트 53%",
-     "when": "12/02"
-    },
-    {
-     "name": "소상공인 바우처 25만원 · 12/18 마감",
-     "when": "12/02"
-    },
-    {
-     "name": "엔저 829원 · 일본 여행 엔화",
-     "when": "12/02"
-    }
-   ],
-   "pending_count": 5
+  ],
+  "planned": {
+    "id": "health",
+    "name": "3번 건강 블로그",
+    "theme": "건강 단일 테마",
+    "open_date": "2026-12-22",
+    "open_date_label": "12/22 개설 예정",
+    "notes": [
+      "건강 단일 테마로 운영 예정",
+      "개설과 함께 팝킷 애드포스트 신청"
+    ]
   },
-  {
-   "id": "doyy_k_",
-   "name": "팝킷 PopKit",
-   "handle": "blog.naver.com/doyy_k_",
-   "theme": "연예 · 패션 · 뷰티",
-   "accent": "pink",
-   "url": "https://blog.naver.com/doyy_k_",
-   "today_count": 2,
-   "post_label": "오늘 2편",
-   "posts": [
+  "schedule": [
     {
-     "time": "12:23",
-     "title": "\"산타걸 변신\"..카리나 하루 만에 의상 바뀐 이유, 퍼 하나로 달라졌다",
-     "url": "https://blog.naver.com/doyy_k_/224499558755"
+      "date": "12/01",
+      "time": "",
+      "label": "도굥·팝킷 하루 4편 · 3시간 간격 페이스 적용",
+      "days_left": 1
     },
     {
-     "time": "07:46",
-     "title": "\"정말 소중한 사람이 있습니다\"..갓세븐 마크, 손편지로 결혼 발표",
-     "url": "https://blog.naver.com/doyy_k_/224499219740"
+      "date": "12/02",
+      "time": "",
+      "label": "출처 줄 생략 · 팝킷 GIF/셀럽패션 메인 · 쇼커 1편씩",
+      "days_left": 2
     },
     {
-     "time": "18:40",
-     "title": "\"셀카도 화보가 된다\".. 44세 송혜교 단발 화이트 드레스의 정체",
-     "url": "https://blog.naver.com/doyy_k_/224497098929"
+      "date": "12/04",
+      "time": "09:30",
+      "label": "도굥·팝킷 4일 홈판 테스트 점검",
+      "days_left": 4
     },
     {
-     "time": "17:30",
-     "title": "\"욕먹을 준비 충분히 했다\".. 10년 만에 온 엄마 역 여배우의 고백",
-     "url": "https://blog.naver.com/doyy_k_/224497098128"
+      "date": "12/22",
+      "time": "09:00",
+      "label": "3번 블로그 개설 & 팝킷 애드포스트 신청",
+      "days_left": 22
     },
     {
-     "time": "16:40",
-     "title": "\"반전 드레스에 수줍은 레드카펫\".. 조이현이 이렇게 달라진 이유",
-     "url": "https://blog.naver.com/doyy_k_/224497096326"
+      "date": "2027-01-04",
+      "time": "09:00",
+      "label": "주조기능장 필기 접수 알림 (접수 1/5~1/8)",
+      "days_left": 35
     }
-   ],
-   "pending": [
-    {
-     "name": "곽시양·유지애 결혼식 영상",
-     "when": "12/01"
-    },
-    {
-     "name": "보검매직컬2 · 고경표",
-     "when": "12/01"
-    },
-    {
-     "name": "100일의 거짓말 종영",
-     "when": "12/01"
-    },
-    {
-     "name": "자라 세일 · 컬러 협업",
-     "when": "12/02"
-    },
-    {
-     "name": "손태영 사계절 운동화",
-     "when": "12/02"
-    },
-    {
-     "name": "제니 레드드레스 · 킴 카다시안",
-     "when": "12/02"
-    }
-   ],
-   "pending_count": 6
-  }
- ],
- "planned": {
-  "id": "health",
-  "name": "3번 건강 블로그",
-  "theme": "건강 단일 테마",
-  "open_date": "2026-12-22",
-  "open_date_label": "12/22 개설 예정",
-  "notes": [
-   "건강 단일 테마로 운영 예정",
-   "개설과 함께 팝킷 애드포스트 신청"
   ]
- },
- "schedule": [
-  {
-   "date": "12/01",
-   "time": "",
-   "label": "도굥·팝킷 하루 4편 · 3시간 간격 페이스 적용",
-   "days_left": 1
-  },
-  {
-   "date": "12/02",
-   "time": "",
-   "label": "출처 줄 생략 · 팝킷 GIF/셀럽패션 메인 · 쇼커 1편씩",
-   "days_left": 2
-  },
-  {
-   "date": "12/04",
-   "time": "09:30",
-   "label": "도굥·팝킷 4일 홈판 테스트 점검",
-   "days_left": 4
-  },
-  {
-   "date": "12/22",
-   "time": "09:00",
-   "label": "3번 블로그 개설 & 팝킷 애드포스트 신청",
-   "days_left": 22
-  },
-  {
-   "date": "2027-01-04",
-   "time": "09:00",
-   "label": "주조기능장 필기 접수 알림 (접수 1/5~1/8)",
-   "days_left": 35
-  }
- ]
 }
