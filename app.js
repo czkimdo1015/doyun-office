@@ -87,8 +87,15 @@
     const channels = d.channels || [];
     const totalToday = sum(channels, "today_count");
     const totalPending = channels.reduce((s, c) => s + pendingLen(c), 0);
-    const liveCount = channels.filter(isLive).length;
-    const prepCount = channels.length - liveCount;
+    const byState = channels.reduce((m, c) => {
+      const k = c.state || "live";
+      m[k] = (m[k] || 0) + 1;
+      return m;
+    }, {});
+    const stateParts = [];
+    if (byState.live) stateParts.push(`운영 ${byState.live}`);
+    if (byState.initializing) stateParts.push(`초기화 ${byState.initializing}`);
+    if (byState.prep) stateParts.push(`준비 ${byState.prep}`);
 
     const activeToday = channels
       .filter((c) => (c.today_count || 0) > 0)
@@ -108,7 +115,7 @@
         cls: "",
         label: "운영 채널",
         value: `${channels.length}<small>개</small>`,
-        sub: prepCount ? `공개 ${liveCount} · 준비 ${prepCount}` : `공개 ${liveCount}`,
+        sub: stateParts.join(" · ") || "—",
       },
       {
         cls: "green",

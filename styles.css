@@ -164,7 +164,11 @@ body{
   font-variant-numeric:tabular-nums;
 }
 .kpi .value small{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0}
-.kpi .sub{font-size:11px;color:var(--ink-2);margin-top:2px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi .sub{
+  font-size:11px;color:var(--ink-2);margin-top:2px;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;min-height:2.7em;
+}
 .kpi.green .value{color:var(--green-deep)}
 .kpi.wood .value{color:var(--wood-deep)}
 
@@ -212,7 +216,7 @@ body{
   font-style:normal;font-weight:700;font-size:11px;letter-spacing:.1px;
   color:var(--accent-deep);margin-left:5px;
 }
-.card-id .meta{display:block;font-size:11px;color:var(--muted);margin-top:1px;letter-spacing:-.1px}
+.card-id .meta{display:block;font-size:11px;color:var(--muted);margin-top:1px;letter-spacing:-.1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card-id .meta.preview{
   margin-top:3px;
   color:var(--ink-2);
