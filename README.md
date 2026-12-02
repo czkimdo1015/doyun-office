@@ -13,8 +13,8 @@ Google Drive에 준비된 대기 원고, 다가오는 운영 일정을 한 화�
 | 1 | 이슈킷 IssueKit | 방송·연예 이슈 | `doyykim` | 초기화 진행 중 |
 | 2 | 팝킷 PopKit | 셀럽 패션·뷰티 | `doyy_k_` | 운영 중 |
 | 3 | 라이프킷 LifeKit | 생활·트렌드 이슈 | `bong_life` | 운영 중 |
-| 4 | 필드픽 FieldPick | 스포츠 핫이슈 | 미정 | 개설 준비 |
-| 5 | 쇼비즈픽 ShowbizPick | 방송·드라마·스타 | 미정 | 개설 준비 |
+| 4 | 필드픽 FieldPick | 스포츠 핫이슈 | `sssssun_1004` | 운영 중 |
+| 5 | 쇼비즈픽 ShowbizPick | 방송·드라마·스타 | `opallove1004` | 운영 중 |
 
 ## 구조
 
