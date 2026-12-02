@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-02T09:17:22+09:00",
+  "generated_at": "2026-12-02T09:27:53+09:00",
   "today": "2026-12-02",
-  "pickle_line": "12/3 발행용 이슈킷 방송연예 4편·팝킷 패션 4편(전도연 교체)을 드라이브에 새로 올렸어요.",
+  "pickle_line": "12/3 발행용 이슈킷(1번) 방송연예 4편·팝킷 패션 4편을 드라이브에 올렸어요. 1번은 초기화 뒤 이슈킷으로 전환 예정이에요.",
   "owner": "도윤 님",
   "channels": [
     {
       "id": "doyykim",
-      "name": "이슈킷 IssueKit",
+      "name": "도굥의 경제노트",
       "handle": "blog.naver.com/doyykim",
-      "theme": "방송 · 연예",
+      "theme": "경제 · 부동산 · 세금",
       "accent": "green",
       "url": "https://blog.naver.com/doyykim",
       "today_count": 1,
