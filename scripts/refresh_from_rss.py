@@ -91,7 +91,7 @@ def main() -> int:
         tomorrow = [p for c in (dog, pop) for p in c.get("pending", []) if p.get("when") == tomorrow_label]
         today_left = [p for c in (dog, pop) for p in c.get("pending", []) if p.get("when") == today_label]
         data["pickle_line"] = (
-            f"도굥 {dog.get('today_count', 0)}건·팝킷 {pop.get('today_count', 0)}건 발행 완료! "
+            f"이슈킷 {dog.get('today_count', 0)}건·팝킷 {pop.get('today_count', 0)}건 발행 완료! "
             f"오늘 아직 {len(today_left)}편 남았고, {tomorrow_label} 대기 원고 {len(tomorrow)}편 준비됐어요."
         )
 

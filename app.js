@@ -85,7 +85,7 @@
       },
       {
         cls: "green",
-        label: "오늘 도굥 발행",
+        label: "오늘 이슈킷 발행",
         value: `${dog?.today_count ?? 0}<small>건</small>`,
         sub: dog?.posts?.[0] ? `최근 ${esc(dog.posts[0].time)}` : "",
       },
@@ -99,7 +99,7 @@
         cls: "",
         label: "대기 원고",
         value: `${totalPending}<small>편</small>`,
-        sub: `도굥 ${dog?.pending_count ?? 0} · 팝킷 ${pop?.pending_count ?? 0}`,
+        sub: `이슈킷 ${dog?.pending_count ?? 0} · 팝킷 ${pop?.pending_count ?? 0}`,
       },
     ];
 

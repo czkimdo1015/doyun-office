@@ -1,14 +1,14 @@
 {
   "generated_at": "2026-12-02T14:14:16+09:00",
   "today": "2026-12-02",
-  "pickle_line": "도굥은 지금 초기화가 진행 중이라 방문 접근이 잠겼어요. 팝킷은 오늘 2편 발행 완료! 12/03 대기 원고 8편 준비됐어요.",
+  "pickle_line": "이슈킷은 지금 초기화가 진행 중이라 방문 접근이 잠겼어요. 팝킷은 오늘 2편 발행 완료! 12/03 대기 원고 8편 준비됐어요.",
   "owner": "도윤 님",
   "channels": [
     {
       "id": "doyykim",
-      "name": "도굥의 경제노트",
+      "name": "이슈킷 IssueKit",
       "handle": "blog.naver.com/doyykim",
-      "theme": "경제 · 부동산 · 세금",
+      "theme": "방송·연예 이슈",
       "accent": "green",
       "url": "https://blog.naver.com/doyykim",
       "today_count": 0,

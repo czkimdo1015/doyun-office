@@ -1,6 +1,6 @@
 # 도윤 오피스 · Doyun Office
 
-김도윤 님 전용 모바일 대시보드. 도굥의 경제노트 · 팝킷 PopKit의 오늘 발행 수와 최신 글,
+김도윤 님 전용 모바일 대시보드. 이슈킷 IssueKit · 팝킷 PopKit의 오늘 발행 수와 최신 글,
 Google Drive에 준비된 대기 원고, 다가오는 운영 일정을 한 화면에서 봅니다.
 
 - 주소: https://czkimdo1015.github.io/doyun-office/
