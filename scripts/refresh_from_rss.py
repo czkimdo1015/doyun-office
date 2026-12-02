@@ -4,7 +4,8 @@
 로그인 없이 공개 RSS(`rss.blog.naver.com/<아이디>.xml`)만 읽는다.
 
 - `rss` 값이 있는 채널만 조회한다. 아직 블로그가 없는 채널(`rss: null`)은 건너뛴다.
-- RSS가 비어 있는 초기화 채널(`state: "initializing"`)은 발행 0편으로 정리한다.
+- RSS가 비어 있는 초기화 채널(`state: "initializing"`)은 상태 라벨 그대로 발행 0편으로 정리한다.
+- 개설 직후처럼 글이 0편인 운영 채널은 `오늘 0편`으로 정리한다.
 - 대기 원고(`pending`)·일정(`schedule`)·채널 이름/색은 이 스크립트가 건드리지 않는다.
 - `pickle_line_manual` 값이 있으면 히어로 문구는 그 문구를 쓴다.
 
@@ -105,14 +106,16 @@ def main() -> int:
             continue
 
         if not items:
+            # 글이 아직 없는 채널: 초기화 중이면 상태 라벨, 그 외(신규 개설)는 '오늘 0편'.
+            ch["today_count"] = 0
+            ch["posts"] = []
             if ch.get("state") == "initializing":
-                ch["today_count"] = 0
-                ch["posts"] = []
                 ch["post_label"] = ch.get("state_label") or "초기화 중"
-                ch["pending_count"] = len(ch.get("pending") or [])
                 print(f"{name}: RSS 비어 있음 (초기화 중) → 발행 0편")
             else:
-                print(f"[skip] {name} ({blog_id}): RSS 항목 없음", file=sys.stderr)
+                ch["post_label"] = "오늘 0편"
+                print(f"{name}: RSS 비어 있음 → 오늘 0편")
+            ch["pending_count"] = len(ch.get("pending") or [])
             continue
 
         today_items = [i for i in items if i["when"].date() == today.date()]
