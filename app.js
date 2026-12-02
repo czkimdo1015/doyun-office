@@ -226,6 +226,19 @@
     return card;
   }
 
+  function renderChips(d) {
+    const box = $("#heroChips");
+    if (!box) return;
+    box.innerHTML = "";
+    (d.channels || []).forEach((ch) => {
+      const chip = el("span", "chip");
+      chip.dataset.accent = ch.accent || "green";
+      const count = isLive(ch) ? `<b>${ch.today_count || 0}</b>` : "";
+      chip.innerHTML = `<i aria-hidden="true"></i>${esc(ch.name)}${count}`;
+      box.append(chip);
+    });
+  }
+
   function renderChannels(d) {
     const box = $("#channels");
     box.innerHTML = "";
@@ -275,6 +288,7 @@
     $("#footTime").textContent = `마지막 업데이트 ${fmtFull(d.generated_at)}`;
     $("#hero").classList.remove("skeleton");
     renderKPIs(d);
+    renderChips(d);
     renderChannels(d);
     renderSchedule(d);
   }
