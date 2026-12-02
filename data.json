@@ -1,137 +1,137 @@
 {
-  "generated_at": "2026-12-02T14:14:16+09:00",
-  "today": "2026-12-02",
-  "pickle_line": "이슈킷은 지금 초기화가 진행 중이라 방문 접근이 잠겼어요. 팝킷은 오늘 2편 발행 완료! 12/03 대기 원고 8편 준비됐어요.",
-  "owner": "도윤 님",
-  "channels": [
+ "generated_at": "2026-12-02 14:49",
+ "today": "2026-12-02",
+ "pickle_line": "이슈킷은 지금 초기화가 진행 중이라 방문 접근이 잠겼어요. 팝킷은 오늘 2편 발행 완료! 12/03 대기 원고 8편 준비됐어요.",
+ "owner": "도윤 님",
+ "channels": [
+  {
+   "id": "doyykim",
+   "name": "이슈킷 IssueKit",
+   "handle": "blog.naver.com/doyykim",
+   "theme": "방송·연예 이슈",
+   "accent": "green",
+   "url": "https://blog.naver.com/doyykim",
+   "today_count": 0,
+   "post_label": "초기화 진행 중",
+   "posts": [],
+   "pending": [
     {
-      "id": "doyykim",
-      "name": "이슈킷 IssueKit",
-      "handle": "blog.naver.com/doyykim",
-      "theme": "방송·연예 이슈",
-      "accent": "green",
-      "url": "https://blog.naver.com/doyykim",
-      "today_count": 0,
-      "post_label": "초기화 진행 중",
-      "posts": [],
-      "pending": [
-        {
-          "name": "지창욱·김지원 AI 열애설 해프닝",
-          "when": "12/03"
-        },
-        {
-          "name": "김유정 백발 노인 분장·죄수번호 815",
-          "when": "12/03"
-        },
-        {
-          "name": "지나 10년 만의 심경 고백",
-          "when": "12/03"
-        },
-        {
-          "name": "김연경 원더독스 4연승",
-          "when": "12/03"
-        }
-      ],
-      "pending_count": 4
+     "name": "지창욱·김지원 AI 열애설 해프닝",
+     "when": "12/03"
     },
     {
-      "id": "doyy_k_",
-      "name": "팝킷 PopKit",
-      "handle": "blog.naver.com/doyy_k_",
-      "theme": "연예 · 패션 · 뷰티",
-      "accent": "pink",
-      "url": "https://blog.naver.com/doyy_k_",
-      "today_count": 2,
-      "post_label": "오늘 2편",
-      "posts": [
-        {
-          "time": "11:40",
-          "title": "46세 손태영이 1년 내내 신는 흰 운동화..20만원대 락포트 정체",
-          "url": "https://blog.naver.com/doyy_k_/224501012002"
-        },
-        {
-          "time": "07:35",
-          "title": "\"어머니 사진 찍어도 되나\"..보검 매직컬2에 남은 고경표 목소리",
-          "url": "https://blog.naver.com/doyy_k_/224500705937"
-        },
-        {
-          "time": "20:20",
-          "title": "\"예쁘게 잘 살겠습니다\"..곽시양♥유지애, 결혼 하루 만에 공개된 본식",
-          "url": "https://blog.naver.com/doyy_k_/224500197654"
-        },
-        {
-          "time": "16:38",
-          "title": "\"결국 우리가 이길 거야\"..100일의 거짓말 14.3% 자체 최고 종영",
-          "url": "https://blog.naver.com/doyy_k_/224499922327"
-        },
-        {
-          "time": "12:23",
-          "title": "\"산타걸 변신\"..카리나 하루 만에 의상 바뀐 이유, 퍼 하나로 달라졌다",
-          "url": "https://blog.naver.com/doyy_k_/224499558755"
-        }
-      ],
-      "pending": [
-        {
-          "name": "김희영 현백코어 겨울룩",
-          "when": "12/03"
-        },
-        {
-          "name": "191만원 원피스 3인 비교",
-          "when": "12/03"
-        },
-        {
-          "name": "김지원 공항패션(쇼핑커넥트)",
-          "when": "12/03"
-        },
-        {
-          "name": "전도연 천만원 겨울룩",
-          "when": "12/03"
-        }
-      ],
-      "pending_count": 4
+     "name": "김유정 백발 노인 분장·죄수번호 815",
+     "when": "12/03"
+    },
+    {
+     "name": "지나 10년 만의 심경 고백",
+     "when": "12/03"
+    },
+    {
+     "name": "김연경 원더독스 4연승",
+     "when": "12/03"
     }
-  ],
-  "planned": {
-    "id": "health",
-    "name": "3번 건강 블로그",
-    "theme": "건강 단일 테마",
-    "open_date": "2026-12-22",
-    "open_date_label": "12/22 개설 예정",
-    "notes": [
-      "건강 단일 테마로 운영 예정",
-      "개설과 함께 팝킷 애드포스트 신청"
-    ]
+   ],
+   "pending_count": 4
   },
-  "schedule": [
+  {
+   "id": "doyy_k_",
+   "name": "팝킷 PopKit",
+   "handle": "blog.naver.com/doyy_k_",
+   "theme": "연예 · 패션 · 뷰티",
+   "accent": "pink",
+   "url": "https://blog.naver.com/doyy_k_",
+   "today_count": 2,
+   "post_label": "오늘 2편",
+   "posts": [
     {
-      "date": "12/01",
-      "time": "",
-      "label": "도굥·팝킷 하루 4편 · 3시간 간격 페이스 적용",
-      "days_left": 1
+     "time": "11:40",
+     "title": "46세 손태영이 1년 내내 신는 흰 운동화..20만원대 락포트 정체",
+     "url": "https://blog.naver.com/doyy_k_/224501012002"
     },
     {
-      "date": "12/02",
-      "time": "",
-      "label": "출처 줄 생략 · 팝킷 GIF/셀럽패션 메인 · 쇼커 1편씩",
-      "days_left": 2
+     "time": "07:35",
+     "title": "\"어머니 사진 찍어도 되나\"..보검 매직컬2에 남은 고경표 목소리",
+     "url": "https://blog.naver.com/doyy_k_/224500705937"
     },
     {
-      "date": "12/04",
-      "time": "09:30",
-      "label": "도굥·팝킷 4일 홈판 테스트 점검",
-      "days_left": 4
+     "time": "20:20",
+     "title": "\"예쁘게 잘 살겠습니다\"..곽시양♥유지애, 결혼 하루 만에 공개된 본식",
+     "url": "https://blog.naver.com/doyy_k_/224500197654"
     },
     {
-      "date": "12/22",
-      "time": "09:00",
-      "label": "3번 블로그 개설 & 팝킷 애드포스트 신청",
-      "days_left": 22
+     "time": "16:38",
+     "title": "\"결국 우리가 이길 거야\"..100일의 거짓말 14.3% 자체 최고 종영",
+     "url": "https://blog.naver.com/doyy_k_/224499922327"
     },
     {
-      "date": "2027-01-04",
-      "time": "09:00",
-      "label": "주조기능장 필기 접수 알림 (접수 1/5~1/8)",
-      "days_left": 35
+     "time": "12:23",
+     "title": "\"산타걸 변신\"..카리나 하루 만에 의상 바뀐 이유, 퍼 하나로 달라졌다",
+     "url": "https://blog.naver.com/doyy_k_/224499558755"
     }
+   ],
+   "pending": [
+    {
+     "name": "01_한소희_한파공항패션",
+     "when": "12/03"
+    },
+    {
+     "name": "02_김혜수_공항vsMAMA",
+     "when": "12/03"
+    },
+    {
+     "name": "03_김지원_공항패션",
+     "when": "12/03"
+    },
+    {
+     "name": "04_전도연_천만원겨울룩",
+     "when": "12/03"
+    }
+   ],
+   "pending_count": 4
+  }
+ ],
+ "planned": {
+  "id": "health",
+  "name": "3번 건강 블로그",
+  "theme": "건강 단일 테마",
+  "open_date": "2026-12-22",
+  "open_date_label": "12/22 개설 예정",
+  "notes": [
+   "건강 단일 테마로 운영 예정",
+   "개설과 함께 팝킷 애드포스트 신청"
   ]
+ },
+ "schedule": [
+  {
+   "date": "12/01",
+   "time": "",
+   "label": "도굥·팝킷 하루 4편 · 3시간 간격 페이스 적용",
+   "days_left": 1
+  },
+  {
+   "date": "12/02",
+   "time": "",
+   "label": "출처 줄 생략 · 팝킷 GIF/셀럽패션 메인 · 쇼커 1편씩",
+   "days_left": 2
+  },
+  {
+   "date": "12/04",
+   "time": "09:30",
+   "label": "도굥·팝킷 4일 홈판 테스트 점검",
+   "days_left": 4
+  },
+  {
+   "date": "12/22",
+   "time": "09:00",
+   "label": "3번 블로그 개설 & 팝킷 애드포스트 신청",
+   "days_left": 22
+  },
+  {
+   "date": "2027-01-04",
+   "time": "09:00",
+   "label": "주조기능장 필기 접수 알림 (접수 1/5~1/8)",
+   "days_left": 35
+  }
+ ]
 }
