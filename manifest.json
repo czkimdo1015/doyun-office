@@ -1,7 +1,7 @@
 {
   "name": "도윤 오피스 · Doyun Office",
   "short_name": "도윤 오피스",
-  "description": "이슈킷 IssueKit · 팝킷 PopKit 운영 현황, 대기 원고, 다가오는 일정을 한 화면에서 보는 도윤 님 전용 대시보드.",
+  "description": "이슈킷 · 팝킷 · 라이프킷 · 필드픽 · 쇼비즈픽 5개 채널의 발행 현황, 대기 원고, 다가오는 일정을 한 화면에서 보는 도윤 님 전용 대시보드.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",

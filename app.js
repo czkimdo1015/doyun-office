@@ -4,18 +4,18 @@
   const state = { data: null };
 
   /* ---------- helpers ---------- */
+  const p2 = (n) => String(n).padStart(2, "0");
+
   const fmtTime = (iso) => {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return "—";
-    const p = (n) => String(n).padStart(2, "0");
-    return `${p(d.getHours())}:${p(d.getMinutes())}`;
+    return `${p2(d.getHours())}:${p2(d.getMinutes())}`;
   };
 
   const fmtFull = (iso) => {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return "—";
-    const p = (n) => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
   };
 
   const mmdd = (iso) => {
@@ -24,7 +24,7 @@
     return `${d.getMonth() + 1}/${d.getDate()}`;
   };
 
-  // "12/01" | "2027-01-04" -> Date (자정 기준)
+  // "12/03" | "2027-01-04" -> Date (자정 기준)
   const parseWhen = (str, baseISO) => {
     if (!str) return null;
     if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return new Date(str + "T00:00:00");
@@ -65,59 +65,83 @@
 
   const CHEV = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
 
+  const sum = (list, key) => list.reduce((s, x) => s + (Number(x[key]) || 0), 0);
+  const pendingLen = (ch) => (Array.isArray(ch.pending) ? ch.pending.length : 0);
+  const isLive = (ch) => (ch.state || "live") === "live";
+
+  const nextPendingLabel = (channels) => {
+    const items = channels.flatMap((c) => (c.pending || []).map((p) => p.when)).filter(Boolean);
+    if (!items.length) return "";
+    const sorted = items
+      .map((w) => ({ w, d: parseWhen(w, state.data?.today) }))
+      .filter((x) => x.d)
+      .sort((a, b) => a.d - b.d);
+    return sorted[0]?.w || items[0];
+  };
+
   /* ---------- render ---------- */
   function renderKPIs(d) {
     const box = $("#kpis");
     box.innerHTML = "";
 
-    const totalToday = d.channels.reduce((s, c) => s + (c.today_count || 0), 0);
-    const totalPending = d.channels.reduce((s, c) => s + (c.pending_count || 0), 0);
-    const pick = (id) => d.channels.find((c) => c.id === id);
-    const dog = pick("doyykim");
-    const pop = pick("doyy_k_");
+    const channels = d.channels || [];
+    const totalToday = sum(channels, "today_count");
+    const totalPending = channels.reduce((s, c) => s + pendingLen(c), 0);
+    const liveCount = channels.filter(isLive).length;
+    const prepCount = channels.length - liveCount;
+
+    const activeToday = channels
+      .filter((c) => (c.today_count || 0) > 0)
+      .sort((a, b) => (b.today_count || 0) - (a.today_count || 0))
+      .map((c) => `${c.name} ${c.today_count}`);
+    const todaySub = activeToday.length ? activeToday.slice(0, 2).join(" · ") : "아직 발행 전";
+
+    const schedule = (d.schedule || [])
+      .slice()
+      .sort((a, b) => (parseWhen(a.date, d.today)?.getTime() || 0) - (parseWhen(b.date, d.today)?.getTime() || 0));
+    const next = schedule[0];
+
+    const pendingLabel = nextPendingLabel(channels);
 
     const items = [
       {
         cls: "",
         label: "운영 채널",
-        value: `${d.channels.length}<small>+${d.planned ? 1 : 0}</small>`,
-        sub: d.planned ? `운영 ${d.channels.length} · ${d.planned.open_date_label}` : `운영 ${d.channels.length}`,
+        value: `${channels.length}<small>개</small>`,
+        sub: prepCount ? `공개 ${liveCount} · 준비 ${prepCount}` : `공개 ${liveCount}`,
       },
       {
         cls: "green",
-        label: "오늘 이슈킷 발행",
-        value: `${dog?.today_count ?? 0}<small>건</small>`,
-        sub: dog?.posts?.[0] ? `최근 ${esc(dog.posts[0].time)}` : "",
+        label: "오늘 발행",
+        value: `${totalToday}<small>편</small>`,
+        sub: todaySub,
       },
       {
-        cls: "pink",
-        label: "오늘 팝킷 발행",
-        value: `${pop?.today_count ?? 0}<small>건</small>`,
-        sub: pop?.posts?.[0] ? `최근 ${esc(pop.posts[0].time)}` : "",
+        cls: "wood",
+        label: "대기 원고",
+        value: `${totalPending}<small>편</small>`,
+        sub: pendingLabel ? `${pendingLabel} 발행분` : "대기 없음",
       },
       {
         cls: "",
-        label: "대기 원고",
-        value: `${totalPending}<small>편</small>`,
-        sub: `이슈킷 ${dog?.pending_count ?? 0} · 팝킷 ${pop?.pending_count ?? 0}`,
+        label: "다음 일정",
+        value: `${next ? esc(dday(next.date, d.today)) : "—"}`,
+        sub: next ? esc(next.label) : "등록된 일정 없음",
       },
     ];
 
     for (const it of items) {
       const card = el("div", `kpi ${it.cls}`);
-      card.append(
-        el("div", "label", esc(it.label)),
-        el("div", "value", it.value),
-        el("div", "sub", it.sub)
-      );
+      card.append(el("div", "label", esc(it.label)), el("div", "value", it.value), el("div", "sub", it.sub));
       box.append(card);
     }
 
-    $("#todayNote").textContent = `${mmdd(d.today)} 기준 · 합계 ${totalToday}편`;
+    $("#todayNote").textContent = `${mmdd(d.today)} 기준 · 오늘 ${totalToday}편 · 대기 ${totalPending}편`;
   }
 
-  function postsHTML(ch, limit) {
-    const list = (ch.posts || []).slice(0, limit || ch.posts.length);
+  function postsHTML(ch) {
+    const list = ch.posts || [];
+    if (!list.length) return "";
     return list
       .map(
         (p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">
@@ -128,11 +152,14 @@
   }
 
   function pendingHTML(ch, todayISO) {
-    if (!ch.pending?.length) return `<p class="hint">대기 중인 원고가 없어요.</p>`;
+    if (!ch.pending?.length) return `<p class="empty">대기 중인 원고가 없어요.</p>`;
     const items = ch.pending
       .map((p) => {
         const t = parseWhen(p.when, todayISO);
-        const isToday = t && t.getTime() === new Date(new Date(todayISO).getFullYear(), new Date(todayISO).getMonth(), new Date(todayISO).getDate()).getTime();
+        const base = new Date(todayISO);
+        const isToday =
+          t &&
+          t.getTime() === new Date(base.getFullYear(), base.getMonth(), base.getDate()).getTime();
         return `<li><span class="when ${isToday ? "today" : ""}">${esc(p.when)}</span><span>${esc(p.name)}</span></li>`;
       })
       .join("");
@@ -142,62 +169,45 @@
   function channelCard(ch, d) {
     const accent = ch.accent || "green";
     const card = el("article", "card");
-    card.dataset.id = ch.id;
+    card.dataset.accent = accent;
+    card.dataset.id = ch.id || "";
 
-    const preview = ch.posts?.[0] ? `${ch.posts[0].time} · ${ch.posts[0].title}` : ch.theme || "";
+    const label = ch.post_label || (isLive(ch) ? `오늘 ${ch.today_count || 0}편` : ch.state_label || "준비 중");
+    const pendingCount = ch.pending_count ?? pendingLen(ch);
+    const handleText = ch.handle || ch.handle_label || "블로그 주소 준비 중";
+
+    const preview = ch.posts?.[0] ? `${ch.posts[0].time} · ${ch.posts[0].title}` : ch.state_note || ch.theme || "";
 
     const head = el("button", "card-head");
     head.type = "button";
     head.setAttribute("aria-expanded", "false");
     head.innerHTML = `
-      <span class="dot ${accent}"></span>
+      <span class="dot" aria-hidden="true"></span>
       <span class="card-id">
-        <span class="name">${esc(ch.name)}</span>
-        <span class="meta">${esc(ch.handle)} · ${esc(ch.theme)}</span>
-        <span class="meta preview" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(preview)}</span>
+        <span class="name">${esc(ch.name)}${ch.name_en ? `<em>${esc(ch.name_en)}</em>` : ""}</span>
+        <span class="meta">${esc(handleText)} · ${esc(ch.theme)}</span>
+        <span class="meta preview">${esc(preview)}</span>
       </span>
-      <span class="count-pill ${accent}">${esc(ch.post_label || `오늘 ${ch.today_count}편`)}</span>
-      <span class="chev">${CHEV}</span>`;
+      <span class="head-right">
+        <span class="count-pill">${esc(label)}</span>
+        <span class="pending-mini">대기 ${pendingCount}</span>
+      </span>
+      <span class="chev" aria-hidden="true">${CHEV}</span>`;
 
     const body = el("div", "card-body");
     body.hidden = true;
+    body.id = `body-${ch.id || Math.random().toString(36).slice(2)}`;
+    head.setAttribute("aria-controls", body.id);
+    const postList = postsHTML(ch);
     body.innerHTML = `
-      <ul class="posts">${postsHTML(ch)}</ul>
-      <div class="subhead">대기 원고 <span>${ch.pending_count ?? ch.pending?.length ?? 0}편</span></div>
+      ${
+        postList
+          ? `<div class="subhead">최근 발행 <span>오늘 ${ch.today_count || 0}편</span></div><ul class="posts">${postList}</ul>`
+          : `<p class="state-note">${esc(ch.state_note || "아직 공개된 글이 없어요.")}</p>`
+      }
+      <div class="subhead">대기 원고 <span>${pendingCount}편</span></div>
       ${pendingHTML(ch, d.today)}
       <p class="hint">제목을 누르면 블로그 글로 이동해요 · 대기 원고는 Google Drive 발행 준비 폴더 기준</p>`;
-
-    head.addEventListener("click", () => {
-      const open = card.classList.toggle("open");
-      body.hidden = !open;
-      head.setAttribute("aria-expanded", String(open));
-    });
-
-    card.append(head, body);
-    return card;
-  }
-
-  function plannedCard(p) {
-    const card = el("article", "card");
-    const head = el("button", "card-head");
-    head.type = "button";
-    head.setAttribute("aria-expanded", "false");
-    head.innerHTML = `
-      <span class="dot wood"></span>
-      <span class="card-id">
-        <span class="name">${esc(p.name)}</span>
-        <span class="meta">${esc(p.theme)} · ${esc(p.open_date_label)}</span>
-      </span>
-      <span class="count-pill">예정</span>
-      <span class="chev">${CHEV}</span>`;
-
-    const body = el("div", "card-body");
-    body.hidden = true;
-    body.innerHTML = `
-      <div class="planned-note">
-        <b>${esc(p.open_date_label)}</b><br>
-        ${(p.notes || []).map((n) => esc(n)).join("<br>")}
-      </div>`;
 
     head.addEventListener("click", () => {
       const open = card.classList.toggle("open");
@@ -212,8 +222,7 @@
   function renderChannels(d) {
     const box = $("#channels");
     box.innerHTML = "";
-    d.channels.forEach((ch) => box.append(channelCard(ch, d)));
-    if (d.planned) box.append(plannedCard(d.planned));
+    (d.channels || []).forEach((ch) => box.append(channelCard(ch, d)));
   }
 
   function renderSchedule(d) {
@@ -247,14 +256,14 @@
     let nextText = "";
     if (next) {
       const iso = /^\d{4}-(\d{2})-(\d{2})$/.exec(next.date || "");
-      nextText = `다음 ${iso ? `${Number(iso[1])}/${iso[2]}` : next.date}`;
+      nextText = `다음 ${iso ? `${Number(iso[1])}/${Number(iso[2])}` : next.date}`;
     }
     $("#scheduleNote").textContent = nextText;
   }
 
   function render(d) {
     state.data = d;
-    $("#pickleLine").textContent = d.pickle_line || "오늘도 화이팅이에요!";
+    $("#pickleLine").textContent = d.hero_message || d.pickle_line || "오늘도 화이팅이에요!";
     $("#liveTime").textContent = `${fmtTime(d.generated_at)} 기준`;
     $("#footTime").textContent = `마지막 업데이트 ${fmtFull(d.generated_at)}`;
     $("#hero").classList.remove("skeleton");

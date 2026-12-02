@@ -1,133 +1,221 @@
 {
- "generated_at": "2026-12-02 21:02",
- "today": "2026-12-02",
- "pickle_line": "이슈킷은 지금 초기화가 진행 중이라 방문 접근이 잠겼어요. 팝킷은 오늘 4편 발행 완료! 12/03 대기 원고 7편 준비됐어요.",
- "owner": "도윤 님",
- "channels": [
-  {
-   "id": "doyykim",
-   "name": "이슈킷 IssueKit",
-   "handle": "blog.naver.com/doyykim",
-   "theme": "방송·연예 이슈",
-   "accent": "green",
-   "url": "https://blog.naver.com/doyykim",
-   "today_count": 0,
-   "post_label": "초기화 진행 중",
-   "posts": [],
-   "pending": [
+  "generated_at": "2026-12-02T22:32:32+09:00",
+  "today": "2026-12-02",
+  "pickle_line": "오늘 팝킷 4편·라이프킷 3편 발행 완료! 12/03 대기 원고 13편 준비됐고, 이슈킷은 초기화 중이고, 필드픽·쇼비즈픽은 블로그 개설 준비 중이에요.",
+  "owner": "도윤 님",
+  "channels": [
     {
-     "name": "지창욱·김지원 AI 열애설 해프닝",
-     "when": "12/03"
+      "id": "doyykim",
+      "no": 1,
+      "name": "이슈킷",
+      "name_en": "IssueKit",
+      "rss": "doyykim",
+      "handle": "blog.naver.com/doyykim",
+      "theme": "방송·연예 이슈",
+      "accent": "green",
+      "url": "https://blog.naver.com/doyykim",
+      "state": "initializing",
+      "state_label": "초기화 중",
+      "state_note": "블로그 초기화가 끝나면 공개 RSS가 다시 열려요. 12/03 원고 4편은 드라이브에 준비돼 있어요.",
+      "today_count": 0,
+      "post_label": "초기화 중",
+      "posts": [],
+      "pending": [
+        {
+          "name": "“사진 속 여자 김지원 아니다”..팔짱 투샷 하루 만에 무너진 결정적 이유",
+          "when": "12/03"
+        },
+        {
+          "name": "14.3% 최고 시청률 김유정, 백발 노인 분장보다 무서운 죄수번호 815",
+          "when": "12/03"
+        },
+        {
+          "name": "벌금 200만원 딛고 10년 만에 돌아온 지나, 왜 지금 입을 열었나",
+          "when": "12/03"
+        },
+        {
+          "name": "원더독스 4연승 부른 김연경의 독설, 2054 시청률 1위까지 만들었다",
+          "when": "12/03"
+        }
+      ],
+      "pending_count": 4
     },
     {
-     "name": "김유정 백발 노인 분장·죄수번호 815",
-     "when": "12/03"
+      "id": "doyy_k_",
+      "no": 2,
+      "name": "팝킷",
+      "name_en": "PopKit",
+      "rss": "doyy_k_",
+      "handle": "blog.naver.com/doyy_k_",
+      "theme": "셀럽 패션·뷰티",
+      "accent": "pink",
+      "url": "https://blog.naver.com/doyy_k_",
+      "state": "live",
+      "state_label": "운영 중",
+      "state_note": "",
+      "today_count": 4,
+      "post_label": "오늘 4편",
+      "posts": [
+        {
+          "time": "20:28",
+          "title": "“몸에 천만 원을 걸친다고?”..50대 전도연이 보여준 어른 여자 겨울 패션",
+          "url": "https://blog.naver.com/doyy_k_/224501696609"
+        },
+        {
+          "time": "17:32",
+          "title": "킴 카다시안이 먼저 입었다..제니가 같은 드레스를 빨갛게 바꾼 이유",
+          "url": "https://blog.naver.com/doyy_k_/224501499940"
+        },
+        {
+          "time": "11:40",
+          "title": "46세 손태영이 1년 내내 신는 흰 운동화..20만원대 락포트 정체",
+          "url": "https://blog.naver.com/doyy_k_/224501012002"
+        },
+        {
+          "time": "07:35",
+          "title": "\"어머니 사진 찍어도 되나\"..보검 매직컬2에 남은 고경표 목소리",
+          "url": "https://blog.naver.com/doyy_k_/224500705937"
+        },
+        {
+          "time": "20:20",
+          "title": "\"예쁘게 잘 살겠습니다\"..곽시양♥유지애, 결혼 하루 만에 공개된 본식",
+          "url": "https://blog.naver.com/doyy_k_/224500197654"
+        }
+      ],
+      "pending": [
+        {
+          "name": "\"영하 날씨에 스타킹만?\" 금발 한소희 공항패션, 코트 털 키링까지 완벽",
+          "when": "12/03"
+        },
+        {
+          "name": "\"산악회 엄마인 줄\" 56세 김혜수 공항패션, 하루 만에 MAMA 드레스 3벌",
+          "when": "12/03"
+        },
+        {
+          "name": "열애설 부인한 김지원, 공항서 포착된 단발에 검은 패딩.. 이 조합 뭐지",
+          "when": "12/03"
+        }
+      ],
+      "pending_count": 3
     },
     {
-     "name": "지나 10년 만의 심경 고백",
-     "when": "12/03"
+      "id": "bong_life",
+      "no": 3,
+      "name": "라이프킷",
+      "name_en": "LifeKit",
+      "rss": "bong_life",
+      "handle": "blog.naver.com/bong_life",
+      "theme": "생활·트렌드 이슈",
+      "accent": "wood",
+      "url": "https://blog.naver.com/bong_life",
+      "state": "live",
+      "state_label": "운영 중",
+      "state_note": "",
+      "today_count": 3,
+      "post_label": "오늘 3편",
+      "posts": [
+        {
+          "time": "20:29",
+          "title": "코스트코 호박파이 9,990원..1,630g 한 판 사기 전에 봐야 할 것",
+          "url": "https://blog.naver.com/bong_life/224501697540"
+        },
+        {
+          "time": "17:35",
+          "title": "\"돈 쓰지 마\" 남대문 스카프 아저씨..하루 3,500만원 계산의 함정",
+          "url": "https://blog.naver.com/bong_life/224501503788"
+        },
+        {
+          "time": "14:39",
+          "title": "알고 보니 중국산? 창억 호박인절미..따져보니 마른호박 1.12%의 진실",
+          "url": "https://blog.naver.com/bong_life/224501254752"
+        }
+      ],
+      "pending": [
+        {
+          "name": "2,474명 대기..스타벅스 헬로키티 2차, 7시 8분에 이미 품절 대란",
+          "when": "12/03"
+        },
+        {
+          "name": "\"패딩이 5,000원?\"..다이소 겨울옷 품절 대란에 매장 재고 확인법",
+          "when": "12/03"
+        }
+      ],
+      "pending_count": 2
     },
     {
-     "name": "김연경 원더독스 4연승",
-     "when": "12/03"
+      "id": "fieldpick",
+      "no": 4,
+      "name": "필드픽",
+      "name_en": "FieldPick",
+      "rss": null,
+      "handle": null,
+      "handle_label": "블로그 주소 미정",
+      "theme": "스포츠 핫이슈",
+      "accent": "blue",
+      "url": null,
+      "state": "prep",
+      "state_label": "개설 준비",
+      "state_note": "블로그 개설만 남았어요. 12/03 원고 2편은 드라이브에 준비돼 있어요.",
+      "today_count": 0,
+      "post_label": "개설 준비",
+      "posts": [],
+      "pending": [
+        {
+          "name": "\"양키스도 못 왔다\"..노시환 307억 안고 한화 잔류, MLB 무산",
+          "when": "12/03"
+        },
+        {
+          "name": "\"MLB 멈췄다\"..구자욱·원태인 잔류, 12월 8일 골든글러브 분수령",
+          "when": "12/03"
+        }
+      ],
+      "pending_count": 2
+    },
+    {
+      "id": "showbizpick",
+      "no": 5,
+      "name": "쇼비즈픽",
+      "name_en": "ShowbizPick",
+      "rss": null,
+      "handle": null,
+      "handle_label": "블로그 주소 미정",
+      "theme": "방송·드라마·스타",
+      "accent": "violet",
+      "url": null,
+      "state": "prep",
+      "state_label": "개설 준비",
+      "state_note": "블로그 개설만 남았어요. 12/03 원고 2편은 드라이브에 준비돼 있어요.",
+      "today_count": 0,
+      "post_label": "개설 준비",
+      "posts": [],
+      "pending": [
+        {
+          "name": "13.6% '지판사2' 김재영 하차..박신혜 새 파트너 김건우 긍정 검토",
+          "when": "12/03"
+        },
+        {
+          "name": "7위→1위 6계단..손석구 '푸른길' 넷플릭스 비영어권 정상 찍었다",
+          "when": "12/03"
+        }
+      ],
+      "pending_count": 2
     }
-   ],
-   "pending_count": 4
-  },
-  {
-   "id": "doyy_k_",
-   "name": "팝킷 PopKit",
-   "handle": "blog.naver.com/doyy_k_",
-   "theme": "연예 · 패션 · 뷰티",
-   "accent": "pink",
-   "url": "https://blog.naver.com/doyy_k_",
-   "today_count": 4,
-   "post_label": "오늘 4편",
-   "posts": [
+  ],
+  "schedule": [
     {
-     "time": "20:28",
-     "title": "“몸에 천만 원을 걸친다고?”..50대 전도연이 보여준 어른 여자 겨울 패션",
-     "url": "https://blog.naver.com/doyy_k_/224501696609"
+      "date": "12/04",
+      "time": "09:30",
+      "label": "이슈킷·팝킷 홈판 테스트 점검 (4일 차)"
     },
     {
-     "time": "17:32",
-     "title": "킴 카다시안이 먼저 입었다..제니가 같은 드레스를 빨갛게 바꾼 이유",
-     "url": "https://blog.naver.com/doyy_k_/224501499940"
+      "date": "12/22",
+      "time": "09:00",
+      "label": "팝킷 애드포스트 미디어 추가 신청 시점 (개설 30일)"
     },
     {
-     "time": "11:40",
-     "title": "46세 손태영이 1년 내내 신는 흰 운동화..20만원대 락포트 정체",
-     "url": "https://blog.naver.com/doyy_k_/224501012002"
-    },
-    {
-     "time": "07:35",
-     "title": "\"어머니 사진 찍어도 되나\"..보검 매직컬2에 남은 고경표 목소리",
-     "url": "https://blog.naver.com/doyy_k_/224500705937"
-    },
-    {
-     "time": "20:20",
-     "title": "\"예쁘게 잘 살겠습니다\"..곽시양♥유지애, 결혼 하루 만에 공개된 본식",
-     "url": "https://blog.naver.com/doyy_k_/224500197654"
+      "date": "2027-01-04",
+      "time": "09:00",
+      "label": "주조기능장 필기 접수 알림 (접수 1/5~1/8)"
     }
-   ],
-   "pending": [
-    {
-     "name": "01_한소희_한파공항패션",
-     "when": "12/03"
-    },
-    {
-     "name": "02_김혜수_공항vsMAMA",
-     "when": "12/03"
-    },
-    {
-     "name": "03_김지원_공항패션",
-     "when": "12/03"
-    }
-   ],
-   "pending_count": 3
-  }
- ],
- "planned": {
-  "id": "health",
-  "name": "3번 건강 블로그",
-  "theme": "건강 단일 테마",
-  "open_date": "2026-12-22",
-  "open_date_label": "12/22 개설 예정",
-  "notes": [
-   "건강 단일 테마로 운영 예정",
-   "개설과 함께 팝킷 애드포스트 신청"
   ]
- },
- "schedule": [
-  {
-   "date": "12/01",
-   "time": "",
-   "label": "도굥·팝킷 하루 4편 · 3시간 간격 페이스 적용",
-   "days_left": 1
-  },
-  {
-   "date": "12/02",
-   "time": "",
-   "label": "출처 줄 생략 · 팝킷 GIF/셀럽패션 메인 · 쇼커 1편씩",
-   "days_left": 2
-  },
-  {
-   "date": "12/04",
-   "time": "09:30",
-   "label": "도굥·팝킷 4일 홈판 테스트 점검",
-   "days_left": 4
-  },
-  {
-   "date": "12/22",
-   "time": "09:00",
-   "label": "3번 블로그 개설 & 팝킷 애드포스트 신청",
-   "days_left": 22
-  },
-  {
-   "date": "2027-01-04",
-   "time": "09:00",
-   "label": "주조기능장 필기 접수 알림 (접수 1/5~1/8)",
-   "days_left": 35
-  }
- ]
 }

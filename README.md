@@ -1,10 +1,20 @@
 # 도윤 오피스 · Doyun Office
 
-김도윤 님 전용 모바일 대시보드. 이슈킷 IssueKit · 팝킷 PopKit의 오늘 발행 수와 최신 글,
-Google Drive에 준비된 대기 원고, 다가오는 운영 일정을 한 화면에서 봅니다.
+김도윤 님 전용 대시보드. **이슈킷 · 팝킷 · 라이프킷 · 필드픽 · 쇼비즈픽 5개 채널**의 오늘 발행 수와 최신 글,
+Google Drive에 준비된 대기 원고, 다가오는 운영 일정을 한 화면에서 봅니다. 모바일은 한 줄 카드, PC는 2열 카드로 보입니다.
 
 - 주소: https://czkimdo1015.github.io/doyun-office/
 - 홈 화면에 추가하면 앱처럼 전체 화면으로 열립니다.
+
+## 채널 구성
+
+| # | 채널 | 주제 | 블로그 아이디 | 상태 |
+| - | --- | --- | --- | --- |
+| 1 | 이슈킷 IssueKit | 방송·연예 이슈 | `doyykim` | 초기화 진행 중 |
+| 2 | 팝킷 PopKit | 셀럽 패션·뷰티 | `doyy_k_` | 운영 중 |
+| 3 | 라이프킷 LifeKit | 생활·트렌드 이슈 | `bong_life` | 운영 중 |
+| 4 | 필드픽 FieldPick | 스포츠 핫이슈 | 미정 | 개설 준비 |
+| 5 | 쇼비즈픽 ShowbizPick | 방송·드라마·스타 | 미정 | 개설 준비 |
 
 ## 구조
 
@@ -13,11 +23,11 @@ Google Drive에 준비된 대기 원고, 다가오는 운영 일정을 한 화�
 | `index.html` | 화면 뼈대. `data.json`을 fetch 해서 렌더링 |
 | `data.json` | **표시하는 모든 수치·글·일정.** 이 파일만 갱신해 푸시하면 대시보드가 바뀝니다 |
 | `app.js` | 렌더링·토글·새로고침 로직 |
-| `styles.css` | 디자인 (모바일 우선, 최대 폭 520px) |
-| `manifest.json`, `sw.js` | PWA 설정과 오프라인 캐시 |
+| `styles.css` | 디자인 (모바일 우선, 680px에서 KPI 4열, 940px에서 히어로 가로 배치·채널 2열) |
+| `manifest.json`, `sw.js` | PWA 설정과 오프라인 캐시 (캐시 버전은 배포 때마다 올립니다) |
 | `hero-pickle.png/.jpg` | 피끄리 캐릭터 일러스트 (원본 PNG, 화면용 JPG) |
 | `icon-*.png`, `apple-touch-icon.png` | 홈 화면 아이콘 |
-| `scripts/refresh_from_rss.py` | 네이버 블로그 RSS로 최신 글·오늘 발행 수를 `data.json`에 자동 반영 |
+| `scripts/refresh_from_rss.py` | 네이버 블로그 RSS로 채널별 최신 글·오늘 발행 수를 `data.json`에 자동 반영 |
 
 ## data.json 갱신 방법
 
@@ -29,15 +39,19 @@ python3 scripts/refresh_from_rss.py --dry-run # 바뀔 내용만 미리 보기
 ```
 
 네이버 로그인 없이 공개 RSS(`rss.blog.naver.com/<아이디>.xml`)만 읽습니다.
+`rss` 값이 없는 채널(블로그 개설 전)은 건너뛰고, RSS가 비어 있는 초기화 채널은 발행 0편으로 정리합니다.
 
 ### 2) 대기 원고 · 일정 · 피끄리 한마디
 
 `data.json`에서 직접 고칩니다.
 
-- `channels[].pending` : `{ "name": "폴더 이름 풀어쓴 제목", "when": "12/01" }`
+- `channels[].rss` : RSS로 조회할 네이버 블로그 아이디. 블로그가 없으면 `null`
+- `channels[].state` : `live`(운영 중) · `initializing`(초기화 중) · `prep`(개설 준비)
+- `channels[].state_note` : 카드 안에 보여 줄 상태 설명
+- `channels[].pending` : `[{ "name": "글 제목", "when": "12/03" }]`
 - `channels[].pending_count` : `pending` 개수와 맞추기
 - `schedule` : `{ "date": "12/04", "time": "09:30", "label": "…" }` (`2027-01-04`처럼 연도가 바뀌면 연도까지)
-- `pickle_line` : 히어로 말풍선 문구
+- `pickle_line` : 히어로 말풍선 문구 (`pickle_line_manual`이 있으면 스크립트가 그 문구를 씁니다)
 - `generated_at` : 갱신 시각 (ISO 8601, +09:00)
 
 수정 후 푸시하면 1~2분 안에 GitHub Pages에 반영됩니다.
@@ -48,5 +62,5 @@ GitHub Pages — `main` 브랜치 루트(`/`)에서 제공. `.nojekyll`로 Jekyl
 
 ## 표시하지 않는 것
 
-전화번호, 생년월일, 계정 비밀번호, 개인 문서는 이 저장소에 넣지 않습니다.
-공개된 블로그 정보와 블로그 운영 정보(대기 원고 폴더 이름, 운영 일정)만 담습니다.
+전화번호, 생년월일, 계정 비밀번호, Google Drive 폴더 ID, 원고 본문은 이 저장소에 넣지 않습니다.
+공개된 블로그 정보와 블로그 운영 정보(글 제목, 대기 원고 수, 운영 일정)만 담습니다.

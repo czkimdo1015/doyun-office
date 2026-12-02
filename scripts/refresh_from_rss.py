@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""네이버 블로그 공개 RSS로 data.json의 최신 글·오늘 발행 수를 갱신한다.
+"""네이버 블로그 공개 RSS로 data.json의 채널별 최신 글·오늘 발행 수를 갱신한다.
 
-로그인 없이 공개 RSS만 사용한다. 대기 원고(pending), 일정(schedule),
-피끄리 한마디 등 나머지 필드는 그대로 둔다.
+로그인 없이 공개 RSS(`rss.blog.naver.com/<아이디>.xml`)만 읽는다.
+
+- `rss` 값이 있는 채널만 조회한다. 아직 블로그가 없는 채널(`rss: null`)은 건너뛴다.
+- RSS가 비어 있는 초기화 채널(`state: "initializing"`)은 발행 0편으로 정리한다.
+- 대기 원고(`pending`)·일정(`schedule`)·채널 이름/색은 이 스크립트가 건드리지 않는다.
+- `pickle_line_manual` 값이 있으면 히어로 문구는 그 문구를 쓴다.
 
 사용:
     python3 scripts/refresh_from_rss.py [--dry-run] [--today YYYY-MM-DD]
@@ -37,11 +41,41 @@ def fetch_items(blog_id: str):
         link = (it.findtext("link") or "").split("?")[0].strip()
         pub = it.findtext("pubDate")
         when = parsedate_to_datetime(pub).astimezone(KST) if pub else None
-        if when is None:
+        if when is None or not link:
             continue
         items.append({"title": title, "url": link, "when": when})
     items.sort(key=lambda x: x["when"], reverse=True)
     return items
+
+
+def hero_line(channels, today: datetime) -> str:
+    live = [c for c in channels if (c.get("state") or "live") == "live"]
+    init = [c for c in channels if c.get("state") == "initializing"]
+    prep = [c for c in channels if c.get("state") == "prep"]
+
+    today_parts = [f"{c['name']} {c.get('today_count', 0)}편" for c in live if c.get("today_count")]
+    total_pending = sum(len(c.get("pending") or []) for c in channels)
+    whens = [p.get("when") for c in channels for p in (c.get("pending") or []) if p.get("when")]
+    next_when = min(whens) if whens else ""
+
+    if today_parts:
+        head = "오늘 " + "·".join(today_parts) + " 발행 완료!"
+    else:
+        head = "오늘은 아직 발행 전이에요."
+
+    body = f"{next_when} 대기 원고 {total_pending}편 준비됐고, " if total_pending else ""
+    notes = []
+    if init:
+        notes.append("·".join(c["name"] for c in init) + "은 초기화 중")
+    if prep:
+        notes.append("·".join(c["name"] for c in prep) + "은 블로그 개설 준비 중")
+    if len(notes) == 2:
+        tail = f"{notes[0]}이고, {notes[1]}이에요."
+    elif notes:
+        tail = f"{notes[0]}이에요."
+    else:
+        tail = "다음 발행도 화이팅이에요!"
+    return f"{head} {body}{tail}".replace("  ", " ").strip()
 
 
 def main() -> int:
@@ -59,41 +93,45 @@ def main() -> int:
     data["today"] = today.strftime("%Y-%m-%d")
 
     for ch in data.get("channels", []):
-        blog_id = ch.get("id")
-        if not blog_id:
+        name = ch.get("name") or ch.get("id") or "?"
+        blog_id = ch.get("rss")
+        if not blog_id or ch.get("state") == "prep":
+            print(f"[skip] {name}: RSS 미연결 (블로그 개설 전)")
             continue
         try:
             items = fetch_items(blog_id)
         except Exception as exc:  # noqa: BLE001
-            print(f"[skip] {blog_id}: {exc}", file=sys.stderr)
+            print(f"[skip] {name} ({blog_id}): {exc}", file=sys.stderr)
             continue
+
         if not items:
-            print(f"[skip] {blog_id}: RSS 항목 없음", file=sys.stderr)
+            if ch.get("state") == "initializing":
+                ch["today_count"] = 0
+                ch["posts"] = []
+                ch["post_label"] = ch.get("state_label") or "초기화 중"
+                ch["pending_count"] = len(ch.get("pending") or [])
+                print(f"{name}: RSS 비어 있음 (초기화 중) → 발행 0편")
+            else:
+                print(f"[skip] {name} ({blog_id}): RSS 항목 없음", file=sys.stderr)
             continue
 
         today_items = [i for i in items if i["when"].date() == today.date()]
+        ch["state"] = "live"
         ch["today_count"] = len(today_items)
         ch["post_label"] = f"오늘 {len(today_items)}편"
         ch["posts"] = [
             {"time": i["when"].strftime("%H:%M"), "title": i["title"], "url": i["url"]}
             for i in items[:LATEST_COUNT]
         ]
-        ch["pending_count"] = len(ch.get("pending", []))
-        print(f"{ch.get('name', blog_id)}: 오늘 {len(today_items)}편 · 최신 {items[0]['when']:%m-%d %H:%M}")
+        ch["pending_count"] = len(ch.get("pending") or [])
+        print(f"{name}: 오늘 {len(today_items)}편 · 최신 {items[0]['when']:%m-%d %H:%M}")
 
+    for ch in data.get("channels", []):
+        if ch.get("state") != "prep":
+            ch["pending_count"] = len(ch.get("pending") or [])
+
+    data["pickle_line"] = data.get("pickle_line_manual") or hero_line(data["channels"], today)
     data["generated_at"] = datetime.now(KST).replace(microsecond=0).isoformat()
-
-    dog = next((c for c in data.get("channels", []) if c.get("id") == "doyykim"), None)
-    pop = next((c for c in data.get("channels", []) if c.get("id") == "doyy_k_"), None)
-    if dog and pop:
-        tomorrow_label = (today + timedelta(days=1)).strftime("%m/%d")
-        today_label = today.strftime("%m/%d")
-        tomorrow = [p for c in (dog, pop) for p in c.get("pending", []) if p.get("when") == tomorrow_label]
-        today_left = [p for c in (dog, pop) for p in c.get("pending", []) if p.get("when") == today_label]
-        data["pickle_line"] = (
-            f"이슈킷 {dog.get('today_count', 0)}건·팝킷 {pop.get('today_count', 0)}건 발행 완료! "
-            f"오늘 아직 {len(today_left)}편 남았고, {tomorrow_label} 대기 원고 {len(tomorrow)}편 준비됐어요."
-        )
 
     out = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     if args.dry_run:
