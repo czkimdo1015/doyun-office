@@ -404,13 +404,26 @@
         .filter(Boolean)
         .sort((a, b) => b.ts - a.ts);
 
-      const todayPosts = parsed.filter((it) => it.date === todayStr);
-      ch.posts = todayPosts.map(({ time, title, url }) => ({ time, title, url }));
-      ch.today_count = todayPosts.length;
-      ch.post_label = `오늘 ${todayPosts.length}편`;
+      const liveToday = todayPosts.map(({ time, title, url }) => ({ time, title, url }));
+      const baseToday = baseData.today === todayStr && Array.isArray(ch.posts) ? ch.posts : [];
+      const seen = new Set();
+      const merged = [];
+      for (const p of [...liveToday, ...baseToday]) {
+        const key = (p.url || p.title || "").trim();
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        merged.push(p);
+      }
+      merged.sort((a, b) => String(b.time || "").localeCompare(String(a.time || "")));
+      ch.posts = merged;
+      ch.today_count = merged.length;
+      ch.post_label = `오늘 ${merged.length}편`;
 
-      if (Array.isArray(ch.pending) && parsed.length) {
-        const recentTitles = parsed.slice(0, 10).map((it) => it.title);
+      if (Array.isArray(ch.pending) && (parsed.length || merged.length)) {
+        const recentTitles = [
+          ...parsed.slice(0, 10).map((it) => it.title),
+          ...merged.map((it) => it.title),
+        ];
         ch.pending = ch.pending.filter((p) => !recentTitles.some((rt) => isSameTopic(p.name, rt)));
         ch.pending_count = ch.pending.length;
       }
