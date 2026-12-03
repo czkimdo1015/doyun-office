@@ -404,6 +404,7 @@
         .filter(Boolean)
         .sort((a, b) => b.ts - a.ts);
 
+      const todayPosts = parsed.filter((it) => it.date === todayStr);
       const liveToday = todayPosts.map(({ time, title, url }) => ({ time, title, url }));
       const baseToday = baseData.today === todayStr && Array.isArray(ch.posts) ? ch.posts : [];
       const seen = new Set();

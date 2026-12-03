@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-03T18:18:15+09:00",
+  "generated_at": "2026-12-03T21:19:16+09:00",
   "today": "2026-12-03",
-  "pickle_line": "오늘 이슈킷 3편·팝킷 3편·라이프킷 3편·필드픽 4편·쇼비즈픽 3편 발행 완료! 12/03 대기 원고 21편 준비됐고, 다음 발행도 화이팅이에요!",
+  "pickle_line": "오늘 이슈킷 4편·팝킷 4편·라이프킷 3편·필드픽 5편·쇼비즈픽 4편 발행 완료! 12/03 대기 원고 21편 준비됐고, 다음 발행도 화이팅이에요!",
   "owner": "도윤 님",
   "channels": [
     {
@@ -17,9 +17,14 @@
       "state": "live",
       "state_label": "운영 중",
       "state_note": "",
-      "today_count": 3,
-      "post_label": "오늘 3편",
+      "today_count": 4,
+      "post_label": "오늘 4편",
       "posts": [
+        {
+          "time": "20:17",
+          "title": "\"애교해 봐, 치마 입어\"에 정숙 폭발..34기 옥순, 영철 옆에 선 이유",
+          "url": "https://blog.naver.com/doyykim/224503103409"
+        },
         {
           "time": "16:06",
           "title": "결혼 5일 만에 터지더니 결국..양홍원, 길 한복판서 상의 벗고 벌인 일",
@@ -77,9 +82,14 @@
       "state": "live",
       "state_label": "운영 중",
       "state_note": "",
-      "today_count": 3,
-      "post_label": "오늘 3편",
+      "today_count": 4,
+      "post_label": "오늘 4편",
       "posts": [
+        {
+          "time": "20:18",
+          "title": "\"고기 어디서 사요?\" 고소영 정육점 패딩값이 1,200만원이었습니다",
+          "url": "https://blog.naver.com/doyy_k_/224503105172"
+        },
         {
           "time": "16:35",
           "title": "가디건 800만원에 가방 1300만원, 고윤정 공항 꾸안꾸의 반전",
@@ -99,11 +109,6 @@
           "time": "20:28",
           "title": "“몸에 천만 원을 걸친다고?”..50대 전도연이 보여준 어른 여자 겨울 패션",
           "url": "https://blog.naver.com/doyy_k_/224501696609"
-        },
-        {
-          "time": "17:32",
-          "title": "킴 카다시안이 먼저 입었다..제니가 같은 드레스를 빨갛게 바꾼 이유",
-          "url": "https://blog.naver.com/doyy_k_/224501499940"
         }
       ],
       "pending": [
@@ -205,9 +210,14 @@
       "state": "live",
       "state_label": "운영 중",
       "state_note": "",
-      "today_count": 4,
-      "post_label": "오늘 4편",
+      "today_count": 5,
+      "post_label": "오늘 5편",
       "posts": [
+        {
+          "time": "20:46",
+          "title": "\"골프선수 맞아?\" 167cm 31세..정체는 고3때 5,022만원 상금왕",
+          "url": "https://blog.naver.com/sssssun_1004/224503133293"
+        },
         {
           "time": "16:47",
           "title": "\"노시환 307억? 딱 1억 더\"..구자욱, 15년 삼성 떠나 빨간 유니폼",
@@ -258,9 +268,14 @@
       "state": "live",
       "state_label": "운영 중",
       "state_note": "",
-      "today_count": 3,
-      "post_label": "오늘 3편",
+      "today_count": 4,
+      "post_label": "오늘 4편",
       "posts": [
+        {
+          "time": "20:59",
+          "title": "\"옆에 있어서 가능했다\" 송혜교♡공유, 1년 붙어있더니 결국 터진 고백",
+          "url": "https://blog.naver.com/opallove1004/224503147303"
+        },
         {
           "time": "17:00",
           "title": "5.3%가 14.3% 됐다..'100일의 거짓말' 일본서 역주행한 결말",
