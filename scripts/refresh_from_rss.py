@@ -123,8 +123,13 @@ def main() -> int:
         ch["today_count"] = len(today_items)
         ch["post_label"] = f"오늘 {len(today_items)}편"
         ch["posts"] = [
-            {"time": i["when"].strftime("%H:%M"), "title": i["title"], "url": i["url"]}
-            for i in items[:LATEST_COUNT]
+            {
+                "date": i["when"].strftime("%Y-%m-%d"),
+                "time": i["when"].strftime("%H:%M"),
+                "title": i["title"],
+                "url": i["url"],
+            }
+            for i in today_items
         ]
         ch["pending_count"] = len(ch.get("pending") or [])
         print(f"{name}: 오늘 {len(today_items)}편 · 최신 {items[0]['when']:%m-%d %H:%M}")

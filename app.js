@@ -405,8 +405,21 @@
         .sort((a, b) => b.ts - a.ts);
 
       const todayPosts = parsed.filter((it) => it.date === todayStr);
-      const liveToday = todayPosts.map(({ time, title, url }) => ({ time, title, url }));
-      const baseToday = baseData.today === todayStr && Array.isArray(ch.posts) ? ch.posts : [];
+      const nonTodayKeys = new Set(
+        parsed
+          .filter((it) => it.date !== todayStr)
+          .flatMap((it) => [it.url, it.title].filter(Boolean))
+      );
+      const liveToday = todayPosts.map(({ date, time, title, url }) => ({ date, time, title, url }));
+      const baseToday =
+        baseData.today === todayStr && Array.isArray(ch.posts)
+          ? ch.posts.filter(
+              (p) =>
+                (!p.date || p.date === todayStr) &&
+                !nonTodayKeys.has(p.url) &&
+                !nonTodayKeys.has(p.title)
+            )
+          : [];
       const seen = new Set();
       const merged = [];
       for (const p of [...liveToday, ...baseToday]) {
