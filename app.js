@@ -308,19 +308,145 @@
     return res.json();
   }
 
+  function kstDateStr(dateObj) {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(dateObj);
+  }
+
+  function kstTimeStr(dateObj) {
+    return new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Seoul",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(dateObj);
+  }
+
+  function kstIsoNow() {
+    const now = new Date();
+    const d = kstDateStr(now);
+    const t = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Seoul",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).format(now);
+    return `${d}T${t}+09:00`;
+  }
+
+  function titleTokens(s) {
+    return String(s || "")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .split(/\s+/)
+      .filter((w) => w.length >= 2);
+  }
+
+  function isSameTopic(pendingName, pubTitle) {
+    const a = String(pendingName || "").replace(/[^\p{L}\p{N}]/gu, "");
+    const b = String(pubTitle || "").replace(/[^\p{L}\p{N}]/gu, "");
+    if (!a || !b) return false;
+    if (a === b || a.includes(b) || b.includes(a)) return true;
+    const ta = new Set(titleTokens(pendingName));
+    const tb = titleTokens(pubTitle);
+    const hits = tb.filter((w) => ta.has(w)).length;
+    return hits >= 3 || (hits >= 2 && Math.min(ta.size, tb.length) <= 4);
+  }
+
+  async function fetchChannelRss(blogId) {
+    const rssUrl = `https://rss.blog.naver.com/${blogId}.xml`;
+    const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}&_=${Date.now()}`;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 9000);
+    try {
+      const res = await fetch(api, { cache: "no-store", signal: ctrl.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (json.status !== "ok") throw new Error(json.message || "rss_error");
+      return json.items || [];
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function refreshLive(baseData) {
+    const data = JSON.parse(JSON.stringify(baseData));
+    const todayStr = kstDateStr(new Date());
+    data.today = todayStr;
+
+    const targets = (data.channels || []).filter((c) => c.rss);
+    const results = await Promise.allSettled(targets.map((c) => fetchChannelRss(c.rss)));
+
+    let okCount = 0;
+    targets.forEach((ch, idx) => {
+      const r = results[idx];
+      if (r.status !== "fulfilled") return;
+      okCount += 1;
+
+      const parsed = r.value
+        .map((it) => {
+          const rawPub = String(it.pubDate || "").trim();
+          const dt = rawPub ? new Date(rawPub.replace(" ", "T") + "Z") : null;
+          if (!dt || Number.isNaN(dt.getTime())) return null;
+          return {
+            date: kstDateStr(dt),
+            time: kstTimeStr(dt),
+            ts: dt.getTime(),
+            title: String(it.title || "").trim(),
+            url: String(it.link || "").split("?")[0].trim(),
+          };
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.ts - a.ts);
+
+      const todayPosts = parsed.filter((it) => it.date === todayStr);
+      ch.posts = todayPosts.map(({ time, title, url }) => ({ time, title, url }));
+      ch.today_count = todayPosts.length;
+      ch.post_label = `오늘 ${todayPosts.length}편`;
+
+      if (Array.isArray(ch.pending) && parsed.length) {
+        const recentTitles = parsed.slice(0, 10).map((it) => it.title);
+        ch.pending = ch.pending.filter((p) => !recentTitles.some((rt) => isSameTopic(p.name, rt)));
+        ch.pending_count = ch.pending.length;
+      }
+    });
+
+    if (okCount > 0) {
+      data.generated_at = kstIsoNow();
+      const totalToday = sum(data.channels || [], "today_count");
+      const totalPending = (data.channels || []).reduce((s, c) => s + pendingLen(c), 0);
+      data.pickle_line = `실시간 확인 완료! 오늘 5개 채널 총 ${totalToday}편 발행됐고, 대기 원고 ${totalPending}편 남았어요.`;
+    }
+    return { data, okCount, total: targets.length };
+  }
+
   async function boot() {
     try {
-      render(await load(false));
+      const initial = await load(false);
+      render(initial);
+      refreshLive(initial)
+        .then(({ data, okCount }) => {
+          if (okCount > 0) render(data);
+        })
+        .catch(() => {});
     } catch (e) {
       showError(e.message);
     }
     const btn = $("#refresh");
     btn.addEventListener("click", async () => {
       btn.disabled = true;
-      btn.querySelector("span").textContent = "불러오는 중…";
+      btn.querySelector("span").textContent = "블로그 실시간 확인 중…";
       try {
-        render(await load(true));
-        btn.querySelector("span").textContent = "최신 상태로 업데이트했어요";
+        const base = await load(true);
+        const { data, okCount, total } = await refreshLive(base);
+        render(data);
+        btn.querySelector("span").textContent =
+          okCount === total ? "실시간 업데이트 완료!" : `일부 채널만 확인됐어요 (${okCount}/${total})`;
       } catch (e) {
         showError(e.message);
         btn.querySelector("span").textContent = "다시 시도";
@@ -328,7 +454,7 @@
       setTimeout(() => {
         btn.disabled = false;
         btn.querySelector("span").textContent = "새로고침";
-      }, 1600);
+      }, 1800);
     });
   }
 

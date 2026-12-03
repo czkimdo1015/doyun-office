@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-03T15:18:50+09:00",
+  "generated_at": "2026-12-03T16:55:14+09:00",
   "today": "2026-12-03",
-  "pickle_line": "오늘 5개 채널 각 2편씩 총 10편 발행 완료! 12/03 남은 8편과 12/04 신규 13편(총 21편) 대기 중이에요.",
+  "pickle_line": "오늘 이슈킷 3편·팝킷 3편·라이프킷 3편·필드픽 4편·쇼비즈픽 2편 발행 완료! 12/03 대기 원고 21편 준비됐고, 다음 발행도 화이팅이에요!",
   "owner": "도윤 님",
   "channels": [
     {
@@ -17,9 +17,14 @@
       "state": "live",
       "state_label": "운영 중",
       "state_note": "",
-      "today_count": 2,
-      "post_label": "오늘 2편",
+      "today_count": 3,
+      "post_label": "오늘 3편",
       "posts": [
+        {
+          "time": "16:06",
+          "title": "결혼 5일 만에 터지더니 결국..양홍원, 길 한복판서 상의 벗고 벌인 일",
+          "url": "https://blog.naver.com/doyykim/224502795311"
+        },
         {
           "time": "11:47",
           "title": "벌금 200만원 딛고 10년 만에 돌아온 지나, 왜 지금 입을 열었나",
@@ -72,9 +77,14 @@
       "state": "live",
       "state_label": "운영 중",
       "state_note": "",
-      "today_count": 2,
-      "post_label": "오늘 2편",
+      "today_count": 3,
+      "post_label": "오늘 3편",
       "posts": [
+        {
+          "time": "16:35",
+          "title": "가디건 800만원에 가방 1300만원, 고윤정 공항 꾸안꾸의 반전",
+          "url": "https://blog.naver.com/doyy_k_/224502836074"
+        },
         {
           "time": "11:48",
           "title": "열애설 부인한 김지원, 공항서 포착된 단발에 검은 패딩.. 이 조합 뭐지",
@@ -94,11 +104,6 @@
           "time": "17:32",
           "title": "킴 카다시안이 먼저 입었다..제니가 같은 드레스를 빨갛게 바꾼 이유",
           "url": "https://blog.naver.com/doyy_k_/224501499940"
-        },
-        {
-          "time": "11:40",
-          "title": "46세 손태영이 1년 내내 신는 흰 운동화..20만원대 락포트 정체",
-          "url": "https://blog.naver.com/doyy_k_/224501012002"
         }
       ],
       "pending": [
@@ -138,9 +143,14 @@
       "state": "live",
       "state_label": "운영 중",
       "state_note": "",
-      "today_count": 2,
-      "post_label": "오늘 2편",
+      "today_count": 3,
+      "post_label": "오늘 3편",
       "posts": [
+        {
+          "time": "16:42",
+          "title": "딸기 8,990원·한우 반값..이마트 vs 롯데마트 12월 3~6일 비교",
+          "url": "https://blog.naver.com/bong_life/224502845406"
+        },
         {
           "time": "11:49",
           "title": "키티 뚜껑이 키링으로..헬로키티 에이드 45만개 완판, 블랙 키티까지",
@@ -160,11 +170,6 @@
           "time": "17:35",
           "title": "\"돈 쓰지 마\" 남대문 스카프 아저씨..하루 3,500만원 계산의 함정",
           "url": "https://blog.naver.com/bong_life/224501503788"
-        },
-        {
-          "time": "14:39",
-          "title": "알고 보니 중국산? 창억 호박인절미..따져보니 마른호박 1.12%의 진실",
-          "url": "https://blog.naver.com/bong_life/224501254752"
         }
       ],
       "pending": [
@@ -200,9 +205,19 @@
       "state": "live",
       "state_label": "운영 중",
       "state_note": "",
-      "today_count": 2,
-      "post_label": "오늘 2편",
+      "today_count": 4,
+      "post_label": "오늘 4편",
       "posts": [
+        {
+          "time": "16:47",
+          "title": "\"노시환 307억? 딱 1억 더\"..구자욱, 15년 삼성 떠나 빨간 유니폼",
+          "url": "https://blog.naver.com/sssssun_1004/224502853120"
+        },
+        {
+          "time": "16:03",
+          "title": "구자욱 8년 308억 SSG행..박진만 공개 구애 몇 시간 뒤 벌어진 일",
+          "url": "https://blog.naver.com/sssssun_1004/224502790011"
+        },
         {
           "time": "13:52",
           "title": "\"MLB 멈췄다\"..구자욱·원태인 잔류, 12월 8일 골든글러브 분수령",
