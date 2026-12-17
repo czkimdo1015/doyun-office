@@ -336,17 +336,24 @@
     // rss2json은 같은 RSS 주소를 2시간 캐시하므로, 분 단위로 주소를 바꿔 방금 받은 RSS를 받아 온다
     const rssUrl = `https://rss.blog.naver.com/${blogId}.xml?t=${Math.floor(Date.now() / 60000)}`;
     const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}&count=30`;
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 12000);
-    try {
-      const res = await fetch(api, { cache: "no-store", signal: ctrl.signal });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      if (json.status !== "ok") throw new Error(json.message || "rss_error");
-      return json.items || [];
-    } finally {
-      clearTimeout(timer);
+    let lastErr;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const res = await fetch(api, { cache: "no-store", signal: ctrl.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (json.status !== "ok") throw new Error(json.message || "rss_error");
+        return json.items || [];
+      } catch (e) {
+        lastErr = e;
+        if (attempt === 0) await new Promise((r) => setTimeout(r, 500));
+      } finally {
+        clearTimeout(timer);
+      }
     }
+    throw lastErr;
   }
 
   async function refreshLive(baseData) {
