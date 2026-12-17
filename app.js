@@ -75,6 +75,49 @@
       .filter(Boolean)
       .sort((a, b) => b.localeCompare(a));
 
+  // 게시물 시각(YYYY-MM-DD + HH:MM, KST)을 밀리초 타임스탬프로 변환
+  const postMs = (p, today) => {
+    const t = String(p?.time || "").trim();
+    const m = /^(\d{1,2}):(\d{2})$/.exec(t);
+    if (!m) return null;
+    const raw = String(p?.date || "").trim();
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : today;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) return null;
+    const ms = new Date(`${date}T${m[1].padStart(2, "0")}:${m[2]}:00+09:00`).getTime();
+    return Number.isNaN(ms) ? null : ms;
+  };
+
+  // 채널에서 가장 최근에 발행한 글의 타임스탬프(ms)
+  const latestPostMs = (ch, today) => {
+    let best = null;
+    for (const p of Array.isArray(ch.posts) ? ch.posts : []) {
+      const ms = postMs(p, today);
+      if (ms != null && (best == null || ms > best)) best = ms;
+    }
+    return best;
+  };
+
+  // 경과 시간: 1분 미만 '방금 전', 60분 미만 'N분 전', 60분부터 'N시간 전'
+  const fmtAgo = (ms, now = Date.now()) => {
+    if (ms == null) return null;
+    const diffMin = Math.max(0, Math.floor((now - ms) / 60000));
+    if (diffMin < 1) return "방금 전";
+    if (diffMin < 60) return `${diffMin}분 전`;
+    return `${Math.floor(diffMin / 60)}시간 전`;
+  };
+
+  // 화면에 그려진 '최신 글' 경과 시간 텍스트만 주기적으로 갱신
+  const tickRelativeTimes = (now = Date.now()) => {
+    document.querySelectorAll(".time-mini[data-latest-ms]").forEach((node) => {
+      const raw = node.dataset.latestMs;
+      if (!raw) return;
+      const ms = Number(raw);
+      if (!Number.isFinite(ms)) return;
+      const text = fmtAgo(ms, now);
+      if (text && node.textContent !== text) node.textContent = text;
+    });
+  };
+
   // 오늘 발행된 글 중 가장 최근 시각과 채널
   const latestToday = (channels) => {
     let best = null;
@@ -174,6 +217,8 @@
     const label = isLive(ch) ? `오늘 ${todayCount}편` : ch.state_label || "준비 중";
     const handleText = ch.handle || ch.handle_label || "블로그 주소 준비 중";
     const times = postTimes(ch);
+    const latestMs = latestPostMs(ch, d.today);
+    const latestAgo = latestMs != null ? fmtAgo(latestMs) : null;
 
     const timesRow = times.length
       ? `<span class="time-chips">${times.map((t) => `<span class="time-chip">${esc(t)}</span>`).join("")}</span>`
@@ -191,7 +236,9 @@
       </span>
       <span class="head-right">
         <span class="count-pill">${esc(label)}</span>
-        <span class="time-mini">${times.length ? `최신 ${esc(times[0])}` : "발행 전"}</span>
+        <span class="time-mini"${latestMs != null ? ` data-latest-ms="${latestMs}"` : ""}>${
+          latestAgo != null ? esc(latestAgo) : "발행 전"
+        }</span>
       </span>
       <span class="chev" aria-hidden="true">${CHEV}</span>`;
 
@@ -284,6 +331,7 @@
     renderChips(d);
     renderChannels(d);
     renderSchedule(d);
+    tickRelativeTimes();
   }
 
   function showError(msg) {
@@ -451,6 +499,13 @@
     } catch (e) {
       showError(e.message);
     }
+
+    // 경과 시간 텍스트는 30초마다, 화면으로 돌아올 때마다 새로 계산한다
+    setInterval(() => tickRelativeTimes(), 30000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) tickRelativeTimes();
+    });
+    window.addEventListener("focus", () => tickRelativeTimes());
 
     btn.addEventListener("click", async () => {
       if (btn.disabled) return;
