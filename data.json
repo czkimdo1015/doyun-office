@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-17T11:32:52+09:00",
+  "generated_at": "2026-12-17T13:45:21+09:00",
   "today": "2026-12-17",
-  "pickle_line": "12월 17일 오늘 5개 채널에서 총 20편 발행! 이슈킷 5편·팝킷 5편·라이프킷 4편·필드픽 3편·쇼비즈픽 3편이에요.",
+  "pickle_line": "오늘 이슈킷 7편·팝킷 7편·라이프킷 5편·필드픽 5편·쇼비즈픽 5편 발행 완료! 다음 발행도 화이팅이에요!",
   "owner": "도윤 님",
   "channels": [
     {
@@ -17,9 +17,21 @@
       "state": "live",
       "state_label": "운영 중",
       "state_note": "",
-      "today_count": 5,
-      "post_label": "오늘 5편",
+      "today_count": 7,
+      "post_label": "오늘 7편",
       "posts": [
+        {
+          "date": "2026-12-17",
+          "time": "13:29",
+          "title": "이솔이 \"항암약 중단 두려워\"..박성광과 이혼설 딛고 남긴 새벽 고백",
+          "url": "https://blog.naver.com/doyykim/224520169611"
+        },
+        {
+          "date": "2026-12-17",
+          "time": "12:22",
+          "title": "'코난 성우' 강수진, 퇴근길 선배 차 탔다가..'살색이 난무' 19금 더빙",
+          "url": "https://blog.naver.com/doyykim/224520085486"
+        },
         {
           "date": "2026-12-17",
           "time": "11:07",
@@ -65,9 +77,21 @@
       "state": "live",
       "state_label": "운영 중",
       "state_note": "",
-      "today_count": 5,
-      "post_label": "오늘 5편",
+      "today_count": 7,
+      "post_label": "오늘 7편",
       "posts": [
+        {
+          "date": "2026-12-17",
+          "time": "13:30",
+          "title": "최준희, 41kg 유지 근황..셔츠 이너 레이어드 슬림 니트로 만든 겨울 사복",
+          "url": "https://blog.naver.com/doyy_k_/224520171213"
+        },
+        {
+          "date": "2026-12-17",
+          "time": "12:24",
+          "title": "김설현, 플라워 트위드에 가죽 미니스커트..반묶음으로 더한 러블리 올블랙",
+          "url": "https://blog.naver.com/doyy_k_/224520088052"
+        },
         {
           "date": "2026-12-17",
           "time": "11:09",
@@ -113,9 +137,15 @@
       "state": "live",
       "state_label": "운영 중",
       "state_note": "",
-      "today_count": 4,
-      "post_label": "오늘 4편",
+      "today_count": 5,
+      "post_label": "오늘 5편",
       "posts": [
+        {
+          "date": "2026-12-17",
+          "time": "12:26",
+          "title": "다이소 1,500원 만두찜기 품절..필사 노트 60종 1,000원부터",
+          "url": "https://blog.naver.com/bong_life/224520089775"
+        },
         {
           "date": "2026-12-17",
           "time": "11:13",
@@ -155,9 +185,21 @@
       "state": "live",
       "state_label": "운영 중",
       "state_note": "",
-      "today_count": 3,
-      "post_label": "오늘 3편",
+      "today_count": 5,
+      "post_label": "오늘 5편",
       "posts": [
+        {
+          "date": "2026-12-17",
+          "time": "13:32",
+          "title": "김민재 210억·손흥민 167억·이강인 127억..해외파 연봉킹은 누구?",
+          "url": "https://blog.naver.com/sssssun_1004/224520174001"
+        },
+        {
+          "date": "2026-12-17",
+          "time": "11:54",
+          "title": "김호령 커리어하이인데 최재훈은 54억 만료..미계약 11명 35일 남았다",
+          "url": "https://blog.naver.com/sssssun_1004/224520048989"
+        },
         {
           "date": "2026-12-17",
           "time": "10:44",
@@ -191,9 +233,21 @@
       "state": "live",
       "state_label": "운영 중",
       "state_note": "",
-      "today_count": 3,
-      "post_label": "오늘 3편",
+      "today_count": 5,
+      "post_label": "오늘 5편",
       "posts": [
+        {
+          "date": "2026-12-17",
+          "time": "13:33",
+          "title": "\"저희는 아니다\" 나솔 34기 정숙, 소개팅 남친 생기고 단발로 확 변신",
+          "url": "https://blog.naver.com/opallove1004/224520174688"
+        },
+        {
+          "date": "2026-12-17",
+          "time": "11:54",
+          "title": "\"내가 얼마나 예뻐?\" 35기 정숙 3표 몰표..영수·영식 신경전, 커플 0쌍",
+          "url": "https://blog.naver.com/opallove1004/224520048607"
+        },
         {
           "date": "2026-12-17",
           "time": "10:45",

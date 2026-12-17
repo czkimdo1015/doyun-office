@@ -333,10 +333,11 @@
   }
 
   async function fetchChannelRss(blogId) {
-    const rssUrl = `https://rss.blog.naver.com/${blogId}.xml`;
-    const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}&_=${Date.now()}`;
+    // rss2json은 같은 RSS 주소를 2시간 캐시하므로, 분 단위로 주소를 바꿔 방금 받은 RSS를 받아 온다
+    const rssUrl = `https://rss.blog.naver.com/${blogId}.xml?t=${Math.floor(Date.now() / 60000)}`;
+    const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}&count=30`;
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 9000);
+    const timer = setTimeout(() => ctrl.abort(), 12000);
     try {
       const res = await fetch(api, { cache: "no-store", signal: ctrl.signal });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -417,34 +418,65 @@
   }
 
   async function boot() {
+    const btn = $("#refresh");
+    const btnLabel = btn.querySelector("span");
+    const note = $("#refreshNote");
+    const setNote = (text, bad) => {
+      if (!note) return;
+      note.textContent = text || "";
+      note.classList.toggle("bad", !!bad);
+    };
+
     try {
       const initial = await load(false);
       render(initial);
       refreshLive(initial)
-        .then(({ data, okCount }) => {
-          if (okCount > 0) render(data);
+        .then(({ data, okCount, total }) => {
+          if (okCount > 0) {
+            render(data);
+            if (okCount === total) setNote(`${fmtTime(data.generated_at)} 기준 · 실시간으로 최신 글을 확인했어요`);
+            else setNote(`일부 채널만 확인됐어요 (${okCount}/${total})`, true);
+          } else {
+            setNote("지금은 블로그 응답이 없어요. 아래 새로고침을 눌러 다시 확인해 주세요.", true);
+          }
         })
         .catch(() => {});
     } catch (e) {
       showError(e.message);
     }
-    const btn = $("#refresh");
+
     btn.addEventListener("click", async () => {
+      if (btn.disabled) return;
+      const before = state.data ? sum(state.data.channels || [], "today_count") : 0;
       btn.disabled = true;
-      btn.querySelector("span").textContent = "블로그 실시간 확인 중…";
+      btnLabel.textContent = "블로그 실시간 확인 중…";
+      setNote("블로그 공개 RSS를 다시 받아 오는 중이에요");
       try {
         const base = await load(true);
         const { data, okCount, total } = await refreshLive(base);
         render(data);
-        btn.querySelector("span").textContent =
-          okCount === total ? "실시간 업데이트 완료!" : `일부 채널만 확인됐어요 (${okCount}/${total})`;
+        if (okCount === total) {
+          const totalToday = sum(data.channels || [], "today_count");
+          const added = Math.max(0, totalToday - before);
+          btnLabel.textContent = "실시간 업데이트 완료!";
+          setNote(
+            `${fmtTime(data.generated_at)} 확인 · 오늘 ${totalToday}편 발행${added ? ` · 새 글 ${added}편 반영` : " · 새 글 없음"}`
+          );
+        } else if (okCount > 0) {
+          btnLabel.textContent = `일부 채널만 확인됐어요 (${okCount}/${total})`;
+          setNote(`${fmtTime(data.generated_at)} 부분 확인 · 응답 없는 채널은 이전 데이터 그대로예요`, true);
+        } else {
+          btnLabel.textContent = "실시간 확인 실패";
+          setNote("블로그 응답이 없어요. 인터넷 연결을 확인하고 잠시 후 다시 눌러 주세요.", true);
+        }
       } catch (e) {
         showError(e.message);
-        btn.querySelector("span").textContent = "다시 시도";
+        btnLabel.textContent = "다시 시도";
+        setNote(`확인에 실패했어요 (${e.message})`, true);
       }
       setTimeout(() => {
         btn.disabled = false;
-        btn.querySelector("span").textContent = "새로고침";
+        btnLabel.textContent = "새로고침";
       }, 1800);
     });
   }
