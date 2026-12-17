@@ -66,17 +66,24 @@
   const CHEV = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
 
   const sum = (list, key) => list.reduce((s, x) => s + (Number(x[key]) || 0), 0);
-  const pendingLen = (ch) => (Array.isArray(ch.pending) ? ch.pending.length : 0);
   const isLive = (ch) => (ch.state || "live") === "live";
 
-  const nextPendingLabel = (channels) => {
-    const items = channels.flatMap((c) => (c.pending || []).map((p) => p.when)).filter(Boolean);
-    if (!items.length) return "";
-    const sorted = items
-      .map((w) => ({ w, d: parseWhen(w, state.data?.today) }))
-      .filter((x) => x.d)
-      .sort((a, b) => a.d - b.d);
-    return sorted[0]?.w || items[0];
+  // 채널의 오늘 발행 시각 목록 (늦은 시각부터)
+  const postTimes = (ch) =>
+    (Array.isArray(ch.posts) ? ch.posts : [])
+      .map((p) => String(p?.time || "").trim())
+      .filter(Boolean)
+      .sort((a, b) => b.localeCompare(a));
+
+  // 오늘 발행된 글 중 가장 최근 시각과 채널
+  const latestToday = (channels) => {
+    let best = null;
+    for (const ch of channels) {
+      for (const t of postTimes(ch)) {
+        if (!best || t > best.time) best = { time: t, channel: ch.name };
+      }
+    }
+    return best;
   };
 
   /* ---------- render ---------- */
@@ -86,7 +93,6 @@
 
     const channels = d.channels || [];
     const totalToday = sum(channels, "today_count");
-    const totalPending = channels.reduce((s, c) => s + pendingLen(c), 0);
     const byState = channels.reduce((m, c) => {
       const k = c.state || "live";
       m[k] = (m[k] || 0) + 1;
@@ -108,7 +114,7 @@
       .sort((a, b) => (parseWhen(a.date, d.today)?.getTime() || 0) - (parseWhen(b.date, d.today)?.getTime() || 0));
     const next = schedule[0];
 
-    const pendingLabel = nextPendingLabel(channels);
+    const last = latestToday(channels);
 
     const items = [
       {
@@ -125,9 +131,9 @@
       },
       {
         cls: "wood",
-        label: "대기 원고",
-        value: `${totalPending}<small>편</small>`,
-        sub: pendingLabel ? `${pendingLabel} 발행분` : "대기 없음",
+        label: "마지막 발행",
+        value: `${last ? esc(last.time) : "—"}`,
+        sub: last ? esc(last.channel) : "오늘 발행 전",
       },
       {
         cls: "",
@@ -143,7 +149,7 @@
       box.append(card);
     }
 
-    $("#todayNote").textContent = `${mmdd(d.today)} 기준 · 오늘 ${totalToday}편 · 대기 ${totalPending}편`;
+    $("#todayNote").textContent = `${mmdd(d.today)} 기준 · 오늘 총 ${totalToday}편 발행`;
   }
 
   function postsHTML(ch) {
@@ -158,32 +164,20 @@
       .join("");
   }
 
-  function pendingHTML(ch, todayISO) {
-    if (!ch.pending?.length) return `<p class="empty">대기 중인 원고가 없어요.</p>`;
-    const items = ch.pending
-      .map((p) => {
-        const t = parseWhen(p.when, todayISO);
-        const base = new Date(todayISO);
-        const isToday =
-          t &&
-          t.getTime() === new Date(base.getFullYear(), base.getMonth(), base.getDate()).getTime();
-        return `<li><span class="when ${isToday ? "today" : ""}">${esc(p.when)}</span><span>${esc(p.name)}</span></li>`;
-      })
-      .join("");
-    return `<ul class="pending">${items}</ul>`;
-  }
-
   function channelCard(ch, d) {
     const accent = ch.accent || "green";
     const card = el("article", "card");
     card.dataset.accent = accent;
     card.dataset.id = ch.id || "";
 
-    const label = ch.post_label || (isLive(ch) ? `오늘 ${ch.today_count || 0}편` : ch.state_label || "준비 중");
-    const pendingCount = ch.pending_count ?? pendingLen(ch);
+    const todayCount = ch.today_count || 0;
+    const label = isLive(ch) ? `오늘 ${todayCount}편` : ch.state_label || "준비 중";
     const handleText = ch.handle || ch.handle_label || "블로그 주소 준비 중";
+    const times = postTimes(ch);
 
-    const preview = ch.posts?.[0] ? `${ch.posts[0].time} · ${ch.posts[0].title}` : ch.state_note || ch.theme || "";
+    const timesRow = times.length
+      ? `<span class="time-chips">${times.map((t) => `<span class="time-chip">${esc(t)}</span>`).join("")}</span>`
+      : `<span class="times-empty">${isLive(ch) ? "오늘 발행 전" : esc(ch.state_note || ch.theme || "")}</span>`;
 
     const head = el("button", "card-head");
     head.type = "button";
@@ -193,11 +187,11 @@
       <span class="card-id">
         <span class="name">${esc(ch.name)}${ch.name_en ? `<em>${esc(ch.name_en)}</em>` : ""}</span>
         <span class="meta">${esc(handleText)} · ${esc(ch.theme)}</span>
-        <span class="meta preview">${esc(preview)}</span>
+        <span class="times-row" aria-label="오늘 발행 시각">${timesRow}</span>
       </span>
       <span class="head-right">
         <span class="count-pill">${esc(label)}</span>
-        <span class="pending-mini">대기 ${pendingCount}</span>
+        <span class="time-mini">${times.length ? `최신 ${esc(times[0])}` : "발행 전"}</span>
       </span>
       <span class="chev" aria-hidden="true">${CHEV}</span>`;
 
@@ -207,14 +201,13 @@
     head.setAttribute("aria-controls", body.id);
     const postList = postsHTML(ch);
     body.innerHTML = `
+      <div class="subhead">오늘 발행 <span>${todayCount}편</span></div>
       ${
         postList
-          ? `<div class="subhead">최근 발행 <span>오늘 ${ch.today_count || 0}편</span></div><ul class="posts">${postList}</ul>`
-          : `<p class="state-note">${esc(ch.state_note || "아직 공개된 글이 없어요.")}</p>`
+          ? `<ul class="posts">${postList}</ul>`
+          : `<p class="state-note">${esc(ch.state_note || "아직 오늘 발행된 글이 없어요.")}</p>`
       }
-      <div class="subhead">대기 원고 <span>${pendingCount}편</span></div>
-      ${pendingHTML(ch, d.today)}
-      <p class="hint">제목을 누르면 블로그 글로 이동해요 · 대기 원고는 Google Drive 발행 준비 폴더 기준</p>`;
+      <p class="hint">제목을 누르면 블로그 글로 이동해요</p>`;
 
     head.addEventListener("click", () => {
       const open = card.classList.toggle("open");
@@ -339,25 +332,6 @@
     return `${d}T${t}+09:00`;
   }
 
-  function titleTokens(s) {
-    return String(s || "")
-      .toLowerCase()
-      .replace(/[^\p{L}\p{N}\s]/gu, " ")
-      .split(/\s+/)
-      .filter((w) => w.length >= 2);
-  }
-
-  function isSameTopic(pendingName, pubTitle) {
-    const a = String(pendingName || "").replace(/[^\p{L}\p{N}]/gu, "");
-    const b = String(pubTitle || "").replace(/[^\p{L}\p{N}]/gu, "");
-    if (!a || !b) return false;
-    if (a === b || a.includes(b) || b.includes(a)) return true;
-    const ta = new Set(titleTokens(pendingName));
-    const tb = titleTokens(pubTitle);
-    const hits = tb.filter((w) => ta.has(w)).length;
-    return hits >= 3 || (hits >= 2 && Math.min(ta.size, tb.length) <= 4);
-  }
-
   async function fetchChannelRss(blogId) {
     const rssUrl = `https://rss.blog.naver.com/${blogId}.xml`;
     const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}&_=${Date.now()}`;
@@ -432,22 +406,12 @@
       ch.posts = merged;
       ch.today_count = merged.length;
       ch.post_label = `오늘 ${merged.length}편`;
-
-      if (Array.isArray(ch.pending) && (parsed.length || merged.length)) {
-        const recentTitles = [
-          ...parsed.slice(0, 10).map((it) => it.title),
-          ...merged.map((it) => it.title),
-        ];
-        ch.pending = ch.pending.filter((p) => !recentTitles.some((rt) => isSameTopic(p.name, rt)));
-        ch.pending_count = ch.pending.length;
-      }
     });
 
     if (okCount > 0) {
       data.generated_at = kstIsoNow();
       const totalToday = sum(data.channels || [], "today_count");
-      const totalPending = (data.channels || []).reduce((s, c) => s + pendingLen(c), 0);
-      data.pickle_line = `실시간 확인 완료! 오늘 5개 채널 총 ${totalToday}편 발행됐고, 대기 원고 ${totalPending}편 남았어요.`;
+      data.pickle_line = `실시간 확인 완료! 오늘 ${(data.channels || []).length}개 채널 총 ${totalToday}편 발행됐어요.`;
     }
     return { data, okCount, total: targets.length };
   }

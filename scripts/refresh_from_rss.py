@@ -6,7 +6,7 @@
 - `rss` 값이 있는 채널만 조회한다. 아직 블로그가 없는 채널(`rss: null`)은 건너뛴다.
 - RSS가 비어 있는 초기화 채널(`state: "initializing"`)은 상태 라벨 그대로 발행 0편으로 정리한다.
 - 개설 직후처럼 글이 0편인 운영 채널은 `오늘 0편`으로 정리한다.
-- 대기 원고(`pending`)·일정(`schedule`)·채널 이름/색은 이 스크립트가 건드리지 않는다.
+- 일정(`schedule`)·채널 이름/색은 이 스크립트가 건드리지 않는다.
 - `pickle_line_manual` 값이 있으면 히어로 문구는 그 문구를 쓴다.
 
 사용:
@@ -55,16 +55,12 @@ def hero_line(channels, today: datetime) -> str:
     prep = [c for c in channels if c.get("state") == "prep"]
 
     today_parts = [f"{c['name']} {c.get('today_count', 0)}편" for c in live if c.get("today_count")]
-    total_pending = sum(len(c.get("pending") or []) for c in channels)
-    whens = [p.get("when") for c in channels for p in (c.get("pending") or []) if p.get("when")]
-    next_when = min(whens) if whens else ""
 
     if today_parts:
         head = "오늘 " + "·".join(today_parts) + " 발행 완료!"
     else:
         head = "오늘은 아직 발행 전이에요."
 
-    body = f"{next_when} 대기 원고 {total_pending}편 준비됐고, " if total_pending else ""
     notes = []
     if init:
         notes.append("·".join(c["name"] for c in init) + "은 초기화 중")
@@ -76,7 +72,7 @@ def hero_line(channels, today: datetime) -> str:
         tail = f"{notes[0]}이에요."
     else:
         tail = "다음 발행도 화이팅이에요!"
-    return f"{head} {body}{tail}".replace("  ", " ").strip()
+    return f"{head} {tail}".replace("  ", " ").strip()
 
 
 def main() -> int:
@@ -115,7 +111,6 @@ def main() -> int:
             else:
                 ch["post_label"] = "오늘 0편"
                 print(f"{name}: RSS 비어 있음 → 오늘 0편")
-            ch["pending_count"] = len(ch.get("pending") or [])
             continue
 
         today_items = [i for i in items if i["when"].date() == today.date()]
@@ -131,12 +126,7 @@ def main() -> int:
             }
             for i in today_items
         ]
-        ch["pending_count"] = len(ch.get("pending") or [])
         print(f"{name}: 오늘 {len(today_items)}편 · 최신 {items[0]['when']:%m-%d %H:%M}")
-
-    for ch in data.get("channels", []):
-        if ch.get("state") != "prep":
-            ch["pending_count"] = len(ch.get("pending") or [])
 
     data["pickle_line"] = data.get("pickle_line_manual") or hero_line(data["channels"], today)
     data["generated_at"] = datetime.now(KST).replace(microsecond=0).isoformat()
