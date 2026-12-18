@@ -566,6 +566,9 @@
       data.generated_at = kstIsoNow();
       const totalToday = sum(data.channels || [], "today_count");
       data.pickle_line = `실시간 확인 완료! 오늘 ${(data.channels || []).length}개 채널 총 ${totalToday}편 발행됐어요.`;
+    } else if (!sameDayBase) {
+      // 날짜가 넘어간 뒤 아직 한 곳도 확인하지 못하면, 어제 발행 문구가 오늘 것처럼 남지 않게 바꿔 둔다
+      data.pickle_line = "오늘 발행 현황을 아직 확인하지 못했어요. 새로고침을 눌러 다시 확인해 주세요.";
     }
     return { data, okCount, total: targets.length, failedNames };
   }
@@ -598,6 +601,8 @@
           setNote(partialText(res.okCount, res.total, res.failedNames), true);
         }
       } else {
+        // 하나도 확인하지 못했어도 날짜가 넘어간 화면이 남지 않도록, 오늘 기준으로 다시 그린다
+        render(res.data);
         setNote("지금은 블로그 응답이 없어요. 아래 새로고침을 눌러 다시 확인해 주세요.", true);
       }
       return res;
@@ -672,6 +677,7 @@
             true
           );
         } else {
+          render(data);
           btnLabel.textContent = "실시간 확인 실패";
           setNote("블로그 응답이 없어요. 인터넷 연결을 확인하고 잠시 후 다시 눌러 주세요.", true);
         }
