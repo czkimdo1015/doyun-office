@@ -1,7 +1,7 @@
 (() => {
   const $ = (sel, root = document) => root.querySelector(sel);
 
-  const state = { data: null };
+  const state = { data: null, visitors: {} };
 
   /* ---------- helpers ---------- */
   const p2 = (n) => String(n).padStart(2, "0");
@@ -131,6 +131,52 @@
     });
   };
 
+  /* ---------- 오늘 방문자 수 ---------- */
+  // 네이버 모바일 블로그 공개 HTML에 들어 있는 dayVisitorCount(오늘 방문자)만 읽는다 (비로그인 공개 페이지)
+  const visitorKey = (ch) => ch.rss || ch.id || "";
+
+  const parseTodayVisitor = (html) => {
+    const m = /\\*"dayVisitorCount\\*"\s*:\s*\\*"?([\d,]+)/.exec(String(html || ""));
+    if (!m) return null;
+    const n = Number(m[1].replace(/,/g, ""));
+    return Number.isFinite(n) ? n : null;
+  };
+
+  const fmtNum = (n) => Number(n).toLocaleString("ko-KR");
+
+  const visitorInfo = (key) => {
+    const v = state.visitors[key];
+    const todayStr = kstDateStr(new Date());
+    if (v && Number.isFinite(v.today) && v.date === todayStr) return { today: v.today };
+    if (v && v.failed && v.date === todayStr) return { failed: true };
+    return {};
+  };
+
+  const visitorText = (key) => {
+    const info = visitorInfo(key);
+    if (Number.isFinite(info.today)) return `오늘 방문 <b>${fmtNum(info.today)}명</b>`;
+    if (info.failed) return "오늘 방문 <b>—</b>";
+    return "오늘 방문 확인 중…";
+  };
+
+  const visitorChip = (ch) => {
+    const key = visitorKey(ch);
+    const info = visitorInfo(key);
+    const cls = Number.isFinite(info.today) ? "" : info.failed ? " failed" : " pending";
+    return `<span class="visitor-chip${cls}" data-visitor-key="${esc(key)}">${visitorText(key)}</span>`;
+  };
+
+  const applyVisitors = () => {
+    document.querySelectorAll(".visitor-chip[data-visitor-key]").forEach((node) => {
+      const key = node.dataset.visitorKey || "";
+      const info = visitorInfo(key);
+      const ok = Number.isFinite(info.today);
+      node.classList.toggle("pending", !ok && !info.failed);
+      node.classList.toggle("failed", !ok && !!info.failed);
+      node.innerHTML = visitorText(key);
+    });
+  };
+
   // 오늘 발행된 글 중 가장 최근 시각과 채널
   const latestToday = (channels) => {
     let best = null;
@@ -249,6 +295,7 @@
         <span class="name">${esc(ch.name)}${ch.name_en ? `<em>${esc(ch.name_en)}</em>` : ""}</span>
         <span class="meta">${esc(handleText)} · ${esc(ch.theme)}</span>
         <span class="times-row" aria-label="오늘 발행 시각">${timesRow}</span>
+        <span class="visitor-row">${visitorChip(ch)}</span>
       </span>
       <span class="head-right">
         <span class="count-pill">${esc(label)}</span>
@@ -490,6 +537,49 @@
     return await Promise.any(RSS_SOURCES.slice(2).map(run));
   }
 
+  // cors.dev 프록시로 네이버 모바일 블로그 공개 HTML을 받아 오늘 방문자만 파싱한다
+  const VISITOR_TIMEOUT = 6000;
+  const visitorUrl = (blogId) =>
+    `https://proxy.cors.dev/https://m.blog.naver.com/${encodeURIComponent(blogId)}?t=${Date.now()}`;
+
+  async function fetchTodayVisitor(blogId) {
+    const once = async () => {
+      const html = await fetchText(visitorUrl(blogId), VISITOR_TIMEOUT);
+      const n = parseTodayVisitor(html);
+      if (n == null) throw new Error("visitor_not_found");
+      return n;
+    };
+    try {
+      return await once();
+    } catch (e) {
+      // 간헐적으로 다른 안내 페이지가 오는 경우가 있어 한 번만 더 시도한다
+      await new Promise((r) => setTimeout(r, 400));
+      return await once();
+    }
+  }
+
+  async function refreshVisitors(data) {
+    const todayStr = kstDateStr(new Date());
+    const targets = ((data || state.data)?.channels || []).filter((c) => visitorKey(c));
+    const results = await Promise.allSettled(targets.map((ch) => fetchTodayVisitor(visitorKey(ch))));
+    let okCount = 0;
+    targets.forEach((ch, idx) => {
+      const key = visitorKey(ch);
+      const r = results[idx];
+      if (r.status === "fulfilled" && Number.isFinite(r.value)) {
+        state.visitors[key] = { today: r.value, date: todayStr, failed: false };
+        okCount += 1;
+      } else {
+        const prev = state.visitors[key];
+        // 실패한 채널은 0으로 덮지 않고, 같은 날 이전에 받아 둔 값이 있으면 그대로 유지한다
+        if (prev && Number.isFinite(prev.today) && prev.date === todayStr) return;
+        state.visitors[key] = { today: null, date: todayStr, failed: true };
+      }
+    });
+    applyVisitors();
+    return { okCount, total: targets.length };
+  }
+
   async function refreshLive(baseData) {
     const data = JSON.parse(JSON.stringify(baseData));
     const todayStr = kstDateStr(new Date());
@@ -613,8 +703,12 @@
       if (document.hidden || busy || Date.now() - lastLiveAt < 60000) return;
       busy = true;
       load(true)
-        .then((base) => refreshLive(base))
-        .then((res) => applyLive(res))
+        .then((base) =>
+          Promise.allSettled([
+            refreshLive(base).then((res) => applyLive(res)),
+            refreshVisitors(base),
+          ])
+        )
         .catch(() => {})
         .finally(() => {
           busy = false;
@@ -625,12 +719,13 @@
       const initial = await load(false);
       render(initial);
       busy = true;
-      refreshLive(initial)
+      const live = refreshLive(initial)
         .then((res) => applyLive(res))
-        .catch(() => {})
-        .finally(() => {
-          busy = false;
-        });
+        .catch(() => {});
+      const visitors = refreshVisitors(initial).catch(() => {});
+      Promise.allSettled([live, visitors]).finally(() => {
+        busy = false;
+      });
     } catch (e) {
       showError(e.message);
     }
@@ -657,7 +752,7 @@
       busy = true;
       try {
         const base = await load(true);
-        const res = await refreshLive(base);
+        const [res] = await Promise.all([refreshLive(base), refreshVisitors(base)]);
         const { data, okCount, total, failedNames } = res;
         if (okCount > 0) {
           render(data);

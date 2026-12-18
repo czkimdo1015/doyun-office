@@ -229,6 +229,17 @@ body{
   white-space:nowrap;
 }
 .times-empty{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:-.1px}
+.visitor-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}
+.visitor-chip{
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:10.5px;font-weight:700;color:var(--ink-2);line-height:1.5;
+  background:var(--accent-soft);border-radius:6px;padding:1px 6px;
+  font-variant-numeric:tabular-nums;letter-spacing:-.1px;
+  white-space:nowrap;
+}
+.visitor-chip b{font-weight:800;color:var(--accent-deep)}
+.visitor-chip.pending,.visitor-chip.failed{color:var(--muted);font-weight:600;background:var(--cream-2)}
+.visitor-chip.failed b{color:var(--muted)}
 .head-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
 .count-pill{
   font-size:11px;font-weight:800;

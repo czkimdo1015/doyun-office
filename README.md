@@ -22,7 +22,7 @@
 | --- | --- |
 | `index.html` | 화면 뼈대. `data.json`을 fetch 해서 렌더링 |
 | `data.json` | **표시하는 모든 수치·글·일정.** 이 파일만 갱신해 푸시하면 대시보드가 바뀝니다 |
-| `app.js` | 렌더링·토글·새로고침 로직 |
+| `app.js` | 렌더링·토글·새로고침·오늘 방문자 수 조회 로직 |
 | `styles.css` | 디자인 (모바일 우선, 680px에서 KPI 4열, 940px에서 히어로 가로 배치·채널 2열) |
 | `manifest.json`, `sw.js` | PWA 설정과 오프라인 캐시 (캐시 버전은 배포 때마다 올립니다) |
 | `hero-pickle.png/.jpg` | 피끄리 캐릭터 일러스트 (원본 PNG, 화면용 JPG) |
@@ -39,6 +39,7 @@ python3 scripts/refresh_from_rss.py --dry-run # 바뀔 내용만 미리 보기
 ```
 
 네이버 로그인 없이 공개 RSS(`rss.blog.naver.com/<아이디>.xml`)만 읽습니다.
+카드의 `오늘 방문 N명`은 cors.dev 프록시로 `m.blog.naver.com/<아이디>` 공개 HTML의 `dayVisitorCount`(오늘 방문자)만 읽어 표시하며, 누적 방문자는 표시하지 않습니다.
 `rss` 값이 없는 채널(블로그 개설 전)은 건너뛰고, RSS가 비어 있는 초기화 채널은 발행 0편으로 정리합니다.
 
 ### 2) 일정 · 피끄리 한마디
