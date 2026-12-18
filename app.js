@@ -6,35 +6,48 @@
   /* ---------- helpers ---------- */
   const p2 = (n) => String(n).padStart(2, "0");
 
+  // 시각 표시는 어느 기기 시간대에서 열어도 항상 KST(Asia/Seoul) 기준으로 맞춘다
   const fmtTime = (iso) => {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return "—";
-    return `${p2(d.getHours())}:${p2(d.getMinutes())}`;
+    return kstTimeStr(d);
   };
 
   const fmtFull = (iso) => {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return "—";
-    return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+    const [y, m, day] = kstDateStr(d).split("-");
+    return `${y}-${m}-${day} ${kstTimeStr(d)}`;
   };
 
+  // "2026-12-18" 같은 달력 날짜는 시간대 변환 없이 그대로 월/일로 자른다
   const mmdd = (iso) => {
+    const s = String(iso ?? "").trim();
+    const ym = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+    if (ym) return `${Number(ym[2])}/${Number(ym[3])}`;
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return "—";
-    return `${d.getMonth() + 1}/${d.getDate()}`;
+    const [, m, day] = kstDateStr(d).split("-");
+    return `${Number(m)}/${Number(day)}`;
   };
 
-  // "12/03" | "2027-01-04" -> Date (자정 기준)
+  // "12/03" | "2027-01-04" -> 해당 달력 날짜의 UTC 자정 Date (기기 시간대와 무관하게 날짜 차이만 계산)
   const parseWhen = (str, baseISO) => {
     if (!str) return null;
-    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return new Date(str + "T00:00:00");
-    const m = str.match(/^(\d{1,2})\/(\d{1,2})$/);
+    const s = String(str).trim();
+    const ym = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (ym) return new Date(Date.UTC(Number(ym[1]), Number(ym[2]) - 1, Number(ym[3])));
+    const m = /^(\d{1,2})\/(\d{1,2})$/.exec(s);
     if (!m) return null;
-    const base = new Date(baseISO);
-    const year = base.getFullYear();
-    let d = new Date(year, Number(m[1]) - 1, Number(m[2]));
-    if (d.getTime() - base.getTime() < -1000 * 60 * 60 * 24 * 180) {
-      d = new Date(year + 1, Number(m[1]) - 1, Number(m[2]));
+    const base = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(baseISO || "").trim());
+    const now = new Date();
+    const baseYear = base ? Number(base[1]) : now.getUTCFullYear();
+    const baseMs = base
+      ? Date.UTC(baseYear, Number(base[2]) - 1, Number(base[3]))
+      : Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    let d = new Date(Date.UTC(baseYear, Number(m[1]) - 1, Number(m[2])));
+    if (d.getTime() - baseMs < -86400000 * 180) {
+      d = new Date(Date.UTC(baseYear + 1, Number(m[1]) - 1, Number(m[2])));
     }
     return d;
   };
@@ -42,8 +55,8 @@
   const dday = (str, baseISO) => {
     const d = parseWhen(str, baseISO);
     if (!d) return "";
-    const base = new Date(baseISO);
-    const b = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+    const b = parseWhen(String(baseISO || "").slice(0, 10), null);
+    if (!b) return "";
     const diff = Math.round((d - b) / 86400000);
     if (diff === 0) return "오늘";
     if (diff === 1) return "내일";
@@ -214,7 +227,8 @@
     card.dataset.id = ch.id || "";
 
     const todayCount = ch.today_count || 0;
-    const label = isLive(ch) ? `오늘 ${todayCount}편` : ch.state_label || "준비 중";
+    const failed = !!ch.refresh_failed;
+    const label = failed ? "확인 실패" : isLive(ch) ? `오늘 ${todayCount}편` : ch.state_label || "준비 중";
     const handleText = ch.handle || ch.handle_label || "블로그 주소 준비 중";
     const times = postTimes(ch);
     const latestMs = latestPostMs(ch, d.today);
@@ -222,7 +236,9 @@
 
     const timesRow = times.length
       ? `<span class="time-chips">${times.map((t) => `<span class="time-chip">${esc(t)}</span>`).join("")}</span>`
-      : `<span class="times-empty">${isLive(ch) ? "오늘 발행 전" : esc(ch.state_note || ch.theme || "")}</span>`;
+      : `<span class="times-empty">${
+          failed ? "응답 없음" : isLive(ch) ? "오늘 발행 전" : esc(ch.state_note || ch.theme || "")
+        }</span>`;
 
     const head = el("button", "card-head");
     head.type = "button";
@@ -237,7 +253,7 @@
       <span class="head-right">
         <span class="count-pill">${esc(label)}</span>
         <span class="time-mini"${latestMs != null ? ` data-latest-ms="${latestMs}"` : ""}>${
-          latestAgo != null ? esc(latestAgo) : "발행 전"
+          failed ? "—" : latestAgo != null ? esc(latestAgo) : "발행 전"
         }</span>
       </span>
       <span class="chev" aria-hidden="true">${CHEV}</span>`;
@@ -252,7 +268,9 @@
       ${
         postList
           ? `<ul class="posts">${postList}</ul>`
-          : `<p class="state-note">${esc(ch.state_note || "아직 오늘 발행된 글이 없어요.")}</p>`
+          : failed
+            ? `<p class="state-note">블로그 응답이 없어 이 채널은 확인하지 못했어요. 잠시 후 새로고침을 다시 눌러 주세요.</p>`
+            : `<p class="state-note">${esc(ch.state_note || "아직 오늘 발행된 글이 없어요.")}</p>`
       }
       <p class="hint">제목을 누르면 블로그 글로 이동해요</p>`;
 
@@ -273,7 +291,7 @@
     (d.channels || []).forEach((ch) => {
       const chip = el("span", "chip");
       chip.dataset.accent = ch.accent || "green";
-      const count = isLive(ch) ? `<b>${ch.today_count || 0}</b>` : "";
+      const count = ch.refresh_failed ? "<b>—</b>" : isLive(ch) ? `<b>${ch.today_count || 0}</b>` : "";
       chip.innerHTML = `<i aria-hidden="true"></i>${esc(ch.name)}${count}`;
       box.append(chip);
     });
@@ -301,7 +319,7 @@
         const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.date || "");
         if (iso) {
           dateText = `${Number(iso[2])}/${iso[3]}`;
-          const baseYear = new Date(d.today).getFullYear();
+          const baseYear = String(d.today || "").slice(0, 4);
           if (String(baseYear) !== iso[1]) note = [iso[1], s.time].filter(Boolean).join(" · ");
         }
         return `<li class="${soon ? "soon" : ""}">
@@ -380,53 +398,133 @@
     return `${d}T${t}+09:00`;
   }
 
-  async function fetchChannelRss(blogId) {
-    // rss2json은 같은 RSS 주소를 2시간 캐시하므로, 분 단위로 주소를 바꿔 방금 받은 RSS를 받아 온다
-    const rssUrl = `https://rss.blog.naver.com/${blogId}.xml?t=${Math.floor(Date.now() / 60000)}`;
-    const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}&count=30`;
-    let lastErr;
-    for (let attempt = 0; attempt < 2; attempt += 1) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 8000);
-      try {
-        const res = await fetch(api, { cache: "no-store", signal: ctrl.signal });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        if (json.status !== "ok") throw new Error(json.message || "rss_error");
-        return json.items || [];
-      } catch (e) {
-        lastErr = e;
-        if (attempt === 0) await new Promise((r) => setTimeout(r, 500));
-      } finally {
-        clearTimeout(timer);
-      }
+  const fetchText = async (url, timeoutMs = 8000) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.text();
+    } finally {
+      clearTimeout(timer);
     }
-    throw lastErr;
+  };
+
+  // 네이버 공개 RSS XML을 브라우저에서 직접 파싱한다
+  const parseXmlFeed = (text) => {
+    const doc = new DOMParser().parseFromString(text, "application/xml");
+    if (!doc || doc.querySelector("parsererror")) throw new Error("xml_parse_error");
+    return Array.from(doc.querySelectorAll("item"))
+      .map((node) => ({
+        title: (node.querySelector("title")?.textContent || "").trim(),
+        link: (node.querySelector("link")?.textContent || "").trim(),
+        ms: Date.parse((node.querySelector("pubDate")?.textContent || "").trim()),
+      }))
+      .filter((it) => it.title && it.link && Number.isFinite(it.ms));
+  };
+
+  const parseRss2json = (text) => {
+    const json = JSON.parse(text);
+    if (json.status !== "ok") throw new Error(json.message || "rss_error");
+    return (json.items || [])
+      .map((it) => {
+        const rawPub = String(it.pubDate || "").trim();
+        return {
+          title: String(it.title || "").trim(),
+          link: String(it.link || "").trim(),
+          // rss2json은 UTC 시각을 타임존 표기 없이 돌려준다
+          ms: rawPub ? Date.parse(rawPub.replace(" ", "T") + "Z") : NaN,
+        };
+      })
+      .filter((it) => it.title && it.link && Number.isFinite(it.ms));
+  };
+
+  const parseBioflow = (text) => {
+    const json = JSON.parse(text);
+    return (json.items || [])
+      .map((it) => ({
+        title: String(it.title || "").trim(),
+        link: String(it.link || it.url || "").trim(),
+        ms: Date.parse(it.publishedAt || it.pubDate || ""),
+      }))
+      .filter((it) => it.title && it.link && Number.isFinite(it.ms));
+  };
+
+  // 공개 RSS를 받아 오는 경로. 앞의 두 곳은 캐시 없이 원본 XML을 그대로 전달하는 CORS 프록시라
+  // 방금 올라온 글까지 바로 받는다. 뒤의 두 곳은 캐시가 있을 수 있는 예비 경로다.
+  const RSS_SOURCES = [
+    { name: "cors.dev", url: (feed) => `https://proxy.cors.dev/${feed}`, parse: parseXmlFeed },
+    {
+      name: "syndicate",
+      url: (feed) => `https://syndicate.fallible.net/feed_cors_proxy/${encodeURIComponent(feed)}`,
+      parse: parseXmlFeed,
+    },
+    {
+      name: "rss2json",
+      url: (feed) => `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed)}&count=30`,
+      parse: parseRss2json,
+    },
+    {
+      name: "bioflow",
+      url: (feed) => `https://getbioflow.com/api/tools/feed?url=${encodeURIComponent(feed)}&limit=10`,
+      parse: parseBioflow,
+    },
+  ];
+
+  async function fetchChannelRss(blogId) {
+    // 주소가 매번 달라야 중간 캐시에 걸리지 않는다 (네이버 RSS는 쿼리를 무시하고 항상 최신을 준다)
+    const feedUrl = `https://rss.blog.naver.com/${blogId}.xml?t=${Date.now()}`;
+    const run = async (src) => {
+      const text = await fetchText(src.url(feedUrl));
+      const items = src.parse(text);
+      if (!items.length) throw new Error("empty_feed");
+      return items;
+    };
+    // 1차: 캐시 없는 원본 XML 경로 두 곳을 동시에 호출해 먼저 성공한 결과를 쓴다
+    try {
+      return await Promise.any(RSS_SOURCES.slice(0, 2).map(run));
+    } catch (e) {
+      /* 둘 다 실패하면 예비 경로로 넘어간다 */
+    }
+    // 2차: 캐시가 있을 수 있는 예비 경로
+    return await Promise.any(RSS_SOURCES.slice(2).map(run));
   }
 
   async function refreshLive(baseData) {
     const data = JSON.parse(JSON.stringify(baseData));
     const todayStr = kstDateStr(new Date());
+    const sameDayBase = baseData.today === todayStr;
     data.today = todayStr;
 
     const targets = (data.channels || []).filter((c) => c.rss);
     const results = await Promise.allSettled(targets.map((c) => fetchChannelRss(c.rss)));
 
     let okCount = 0;
+    const failedNames = [];
     targets.forEach((ch, idx) => {
       const r = results[idx];
-      if (r.status !== "fulfilled") return;
+      delete ch.refresh_failed;
+      if (r.status !== "fulfilled") {
+        failedNames.push(ch.name);
+        // 확인에 실패한 채널: 오늘 날짜의 기존 데이터가 있을 때만 유지하고, 어제 글이 '오늘'로 섞이지 않게 한다
+        const keep =
+          sameDayBase && Array.isArray(ch.posts) ? ch.posts.filter((p) => !p.date || p.date === todayStr) : [];
+        ch.posts = keep;
+        ch.today_count = keep.length;
+        ch.post_label = `오늘 ${keep.length}편`;
+        if (!keep.length) ch.refresh_failed = true;
+        return;
+      }
       okCount += 1;
 
       const parsed = r.value
         .map((it) => {
-          const rawPub = String(it.pubDate || "").trim();
-          const dt = rawPub ? new Date(rawPub.replace(" ", "T") + "Z") : null;
-          if (!dt || Number.isNaN(dt.getTime())) return null;
+          const dt = new Date(it.ms);
+          if (Number.isNaN(dt.getTime())) return null;
           return {
             date: kstDateStr(dt),
             time: kstTimeStr(dt),
-            ts: dt.getTime(),
+            ts: it.ms,
             title: String(it.title || "").trim(),
             url: String(it.link || "").split("?")[0].trim(),
           };
@@ -442,7 +540,7 @@
       );
       const liveToday = todayPosts.map(({ date, time, title, url }) => ({ date, time, title, url }));
       const baseToday =
-        baseData.today === todayStr && Array.isArray(ch.posts)
+        sameDayBase && Array.isArray(ch.posts)
           ? ch.posts.filter(
               (p) =>
                 (!p.date || p.date === todayStr) &&
@@ -469,7 +567,7 @@
       const totalToday = sum(data.channels || [], "today_count");
       data.pickle_line = `실시간 확인 완료! 오늘 ${(data.channels || []).length}개 채널 총 ${totalToday}편 발행됐어요.`;
     }
-    return { data, okCount, total: targets.length };
+    return { data, okCount, total: targets.length, failedNames };
   }
 
   async function boot() {
@@ -482,20 +580,52 @@
       note.classList.toggle("bad", !!bad);
     };
 
+    let lastLiveAt = 0;
+    let busy = false;
+
+    const partialText = (okCount, total, failedNames) =>
+      `일부 채널만 확인됐어요 (${okCount}/${total})${
+        failedNames && failedNames.length ? ` · ${failedNames.join("·")} 응답 없음` : ""
+      }`;
+
+    const applyLive = (res) => {
+      if (res.okCount > 0) {
+        render(res.data);
+        lastLiveAt = Date.now();
+        if (res.okCount === res.total) {
+          setNote(`${fmtTime(res.data.generated_at)} 기준 · 실시간으로 최신 글을 확인했어요`);
+        } else {
+          setNote(partialText(res.okCount, res.total, res.failedNames), true);
+        }
+      } else {
+        setNote("지금은 블로그 응답이 없어요. 아래 새로고침을 눌러 다시 확인해 주세요.", true);
+      }
+      return res;
+    };
+
+    // 화면으로 돌아오거나 포커스가 올 때, 마지막 확인 후 60초가 지났으면 조용히 다시 확인한다
+    const autoRefresh = () => {
+      if (document.hidden || busy || Date.now() - lastLiveAt < 60000) return;
+      busy = true;
+      load(true)
+        .then((base) => refreshLive(base))
+        .then((res) => applyLive(res))
+        .catch(() => {})
+        .finally(() => {
+          busy = false;
+        });
+    };
+
     try {
       const initial = await load(false);
       render(initial);
+      busy = true;
       refreshLive(initial)
-        .then(({ data, okCount, total }) => {
-          if (okCount > 0) {
-            render(data);
-            if (okCount === total) setNote(`${fmtTime(data.generated_at)} 기준 · 실시간으로 최신 글을 확인했어요`);
-            else setNote(`일부 채널만 확인됐어요 (${okCount}/${total})`, true);
-          } else {
-            setNote("지금은 블로그 응답이 없어요. 아래 새로고침을 눌러 다시 확인해 주세요.", true);
-          }
-        })
-        .catch(() => {});
+        .then((res) => applyLive(res))
+        .catch(() => {})
+        .finally(() => {
+          busy = false;
+        });
     } catch (e) {
       showError(e.message);
     }
@@ -503,9 +633,15 @@
     // 경과 시간 텍스트는 30초마다, 화면으로 돌아올 때마다 새로 계산한다
     setInterval(() => tickRelativeTimes(), 30000);
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) tickRelativeTimes();
+      if (!document.hidden) {
+        tickRelativeTimes();
+        autoRefresh();
+      }
     });
-    window.addEventListener("focus", () => tickRelativeTimes());
+    window.addEventListener("focus", () => {
+      tickRelativeTimes();
+      autoRefresh();
+    });
 
     btn.addEventListener("click", async () => {
       if (btn.disabled) return;
@@ -513,10 +649,15 @@
       btn.disabled = true;
       btnLabel.textContent = "블로그 실시간 확인 중…";
       setNote("블로그 공개 RSS를 다시 받아 오는 중이에요");
+      busy = true;
       try {
         const base = await load(true);
-        const { data, okCount, total } = await refreshLive(base);
-        render(data);
+        const res = await refreshLive(base);
+        const { data, okCount, total, failedNames } = res;
+        if (okCount > 0) {
+          render(data);
+          lastLiveAt = Date.now();
+        }
         if (okCount === total) {
           const totalToday = sum(data.channels || [], "today_count");
           const added = Math.max(0, totalToday - before);
@@ -526,7 +667,10 @@
           );
         } else if (okCount > 0) {
           btnLabel.textContent = `일부 채널만 확인됐어요 (${okCount}/${total})`;
-          setNote(`${fmtTime(data.generated_at)} 부분 확인 · 응답 없는 채널은 이전 데이터 그대로예요`, true);
+          setNote(
+            `${fmtTime(data.generated_at)} 부분 확인 · ${failedNames.join("·")} 응답이 없어 어제 글이 섞이지 않게 비워 뒀어요`,
+            true
+          );
         } else {
           btnLabel.textContent = "실시간 확인 실패";
           setNote("블로그 응답이 없어요. 인터넷 연결을 확인하고 잠시 후 다시 눌러 주세요.", true);
@@ -535,6 +679,8 @@
         showError(e.message);
         btnLabel.textContent = "다시 시도";
         setNote(`확인에 실패했어요 (${e.message})`, true);
+      } finally {
+        busy = false;
       }
       setTimeout(() => {
         btn.disabled = false;
