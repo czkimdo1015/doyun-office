@@ -500,11 +500,12 @@
   // 공개 RSS를 받아 오는 경로. 앞의 두 곳은 캐시 없이 원본 XML을 그대로 전달하는 CORS 프록시라
   // 방금 올라온 글까지 바로 받는다. 뒤의 두 곳은 캐시가 있을 수 있는 예비 경로다.
   const RSS_SOURCES = [
-    { name: "cors.dev", url: (feed) => `https://proxy.cors.dev/${feed}`, parse: parseXmlFeed },
+    { name: "cors.dev", url: (feed) => `https://proxy.cors.dev/${feed}`, parse: parseXmlFeed, allowEmpty: true },
     {
       name: "syndicate",
       url: (feed) => `https://syndicate.fallible.net/feed_cors_proxy/${encodeURIComponent(feed)}`,
       parse: parseXmlFeed,
+      allowEmpty: true,
     },
     {
       name: "rss2json",
@@ -524,7 +525,8 @@
     const run = async (src) => {
       const text = await fetchText(src.url(feedUrl));
       const items = src.parse(text);
-      if (!items.length) throw new Error("empty_feed");
+      // 원본 XML이 정상인데 item이 0개면 글이 아직 없는 블로그이므로 실패가 아닌 0편으로 인정한다
+      if (!items.length && !src.allowEmpty) throw new Error("empty_feed");
       return items;
     };
     // 1차: 캐시 없는 원본 XML 경로 두 곳을 동시에 호출해 먼저 성공한 결과를 쓴다

@@ -21,6 +21,9 @@
   --violet:#9B7CD4;
   --violet-deep:#6D4FA8;
   --violet-soft:#F1ECFA;
+  --wine:#B05A6B;
+  --wine-deep:#7E3546;
+  --wine-soft:#F7E8EB;
   --shadow:0 1px 2px rgba(84,64,38,.05), 0 8px 24px -10px rgba(84,64,38,.18);
   --r-lg:24px;
   --r-md:18px;
@@ -203,6 +206,7 @@ body{
 .card[data-accent="wood"]{--accent:var(--wood);--accent-soft:var(--wood-soft);--accent-deep:var(--wood-deep);--accent-dot:linear-gradient(160deg,#E0B989,#B98A55)}
 .card[data-accent="blue"]{--accent:var(--blue);--accent-soft:var(--blue-soft);--accent-deep:var(--blue-deep);--accent-dot:linear-gradient(160deg,#7FA9E6,#4A79BC)}
 .card[data-accent="violet"]{--accent:var(--violet);--accent-soft:var(--violet-soft);--accent-deep:var(--violet-deep);--accent-dot:linear-gradient(160deg,#B79BE6,#7E5CBE)}
+.card[data-accent="wine"]{--accent:var(--wine);--accent-soft:var(--wine-soft);--accent-deep:var(--wine-deep);--accent-dot:linear-gradient(160deg,#C97788,#8E3A4C)}
 
 .card-head{
   display:flex;align-items:center;gap:9px;
@@ -430,6 +434,7 @@ body{
   .chip[data-accent="wood"] i{background:var(--wood)}
   .chip[data-accent="blue"] i{background:var(--blue)}
   .chip[data-accent="violet"] i{background:var(--violet)}
+  .chip[data-accent="wine"] i{background:var(--wine)}
   .chip b{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 
   .kpis{margin-top:16px;gap:12px}

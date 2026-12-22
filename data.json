@@ -207,6 +207,23 @@
           "url": "https://blog.naver.com/opallove1004/224521155591"
         }
       ]
+    },
+    {
+      "id": "hdi_doy_k",
+      "no": 6,
+      "name": "옷도감",
+      "name_en": "Otdogam",
+      "rss": "hdi_doy_k",
+      "handle": "blog.naver.com/hdi_doy_k",
+      "theme": "여성 스타 패션 아이템",
+      "accent": "wine",
+      "url": "https://blog.naver.com/hdi_doy_k",
+      "state": "live",
+      "state_label": "운영 중",
+      "state_note": "",
+      "today_count": 0,
+      "post_label": "오늘 0편",
+      "posts": []
     }
   ],
   "schedule": [

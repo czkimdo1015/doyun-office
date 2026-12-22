@@ -1,6 +1,6 @@
 # 도윤 오피스 · Doyun Office
 
-김도윤 님 전용 대시보드. **이슈킷 · 팝킷 · 라이프킷 · 필드픽 · 쇼비즈픽 5개 채널**의 오늘 발행 시각과 편수,
+김도윤 님 전용 대시보드. **이슈킷 · 팝킷 · 라이프킷 · 필드픽 · 쇼비즈픽 · 옷도감 6개 채널**의 오늘 발행 시각과 편수,
 최신 글, 다가오는 운영 일정을 한 화면에서 봅니다. 모바일은 한 줄 카드, PC는 2열 카드로 보입니다.
 
 - 주소: https://czkimdo1015.github.io/doyun-office/
@@ -15,6 +15,7 @@
 | 3 | 라이프킷 LifeKit | 생활·트렌드 이슈 | `bong_life` | 운영 중 |
 | 4 | 필드픽 FieldPick | 스포츠 핫이슈 | `sssssun_1004` | 운영 중 |
 | 5 | 쇼비즈픽 ShowbizPick | 방송·드라마·스타 | `opallove1004` | 운영 중 |
+| 6 | 옷도감 Otdogam | 여성 스타 패션 아이템 | `hdi_doy_k` | 운영 중 |
 
 ## 구조
 
@@ -23,7 +24,7 @@
 | `index.html` | 화면 뼈대. `data.json`을 fetch 해서 렌더링 |
 | `data.json` | **표시하는 모든 수치·글·일정.** 이 파일만 갱신해 푸시하면 대시보드가 바뀝니다 |
 | `app.js` | 렌더링·토글·새로고침·오늘 방문자 수 조회 로직 |
-| `styles.css` | 디자인 (모바일 우선, 680px에서 KPI 4열, 940px에서 히어로 가로 배치·채널 2열) |
+| `styles.css` | 디자인 (모바일 우선, 680px에서 KPI 4열, 940px에서 히어로 가로 배치·채널 2열). 채널 색상은 `data-accent`(green·pink·wood·blue·violet·wine) |
 | `manifest.json`, `sw.js` | PWA 설정과 오프라인 캐시 (캐시 버전은 배포 때마다 올립니다) |
 | `hero-pickle.png/.jpg` | 피끄리 캐릭터 일러스트 (원본 PNG, 화면용 JPG) |
 | `icon-*.png`, `apple-touch-icon.png` | 홈 화면 아이콘 |
