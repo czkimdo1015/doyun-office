@@ -334,6 +334,111 @@ body{
 .tl li.soon .tl-dday{background:var(--green-soft);color:var(--green-deep)}
 .tl li.soon .tl-label{font-weight:700}
 
+/* ---------- 예약발행 ---------- */
+.sched{margin-top:22px}
+.sched[hidden]{display:none}
+.sched-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 0 2px}
+.sched-title{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.2px}
+.sched-badge{
+  font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;
+  background:var(--green-soft);color:var(--green-deep);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.sched-stamp{margin-left:auto;font-size:11px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.sched-filters{display:flex;flex-wrap:wrap;gap:6px;padding:9px 0 10px}
+.sched-filter{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);
+  font:inherit;font-size:11.5px;font-weight:700;line-height:1.4;letter-spacing:-.1px;
+  color:var(--ink-2);cursor:pointer;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.sched-filter i{width:7px;height:7px;border-radius:50%;background:var(--ink-2);opacity:.45}
+.sched-filter b{font-weight:800;color:var(--ink)}
+.sched-filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#FFFDF9}
+.sched-filter[aria-pressed="true"] i{background:#FFFDF9;opacity:1}
+.sched-filter[aria-pressed="true"] b{color:#FFFDF9}
+.sched-filter[data-accent="green"] i{background:var(--green)}
+.sched-filter[data-accent="pink"] i{background:var(--pink)}
+.sched-filter[data-accent="wood"] i{background:var(--wood)}
+.sched-filter[data-accent="blue"] i{background:var(--blue)}
+.sched-filter[data-accent="violet"] i{background:var(--violet)}
+.sched-filter[data-accent="wine"] i{background:var(--wine)}
+.sched-filter[data-accent="wood"][aria-pressed="true"]{background:var(--wood-soft);border-color:var(--wood);color:var(--wood-deep)}
+.sched-filter[data-accent="blue"][aria-pressed="true"]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-deep)}
+.sched-filter[data-accent="violet"][aria-pressed="true"]{background:var(--violet-soft);border-color:var(--violet);color:var(--violet-deep)}
+.sched-filter[data-accent="wine"][aria-pressed="true"]{background:var(--wine-soft);border-color:var(--wine);color:var(--wine-deep)}
+.sched-filter[data-accent="wood"][aria-pressed="true"] i{background:var(--wood)}
+.sched-filter[data-accent="blue"][aria-pressed="true"] i{background:var(--blue)}
+.sched-filter[data-accent="violet"][aria-pressed="true"] i{background:var(--violet)}
+.sched-filter[data-accent="wine"][aria-pressed="true"] i{background:var(--wine)}
+.sched-filter[data-accent="wood"][aria-pressed="true"] b,
+.sched-filter[data-accent="blue"][aria-pressed="true"] b,
+.sched-filter[data-accent="violet"][aria-pressed="true"] b,
+.sched-filter[data-accent="wine"][aria-pressed="true"] b{color:inherit}
+
+.sched-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sched-item{
+  --accent:var(--green);--accent-soft:var(--green-soft);--accent-deep:var(--green-deep);
+  display:flex;gap:9px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px solid var(--line);
+}
+.sched-item[data-accent="pink"]{--accent:var(--pink);--accent-soft:var(--pink-soft);--accent-deep:var(--pink-deep)}
+.sched-item[data-accent="wood"]{--accent:var(--wood);--accent-soft:var(--wood-soft);--accent-deep:var(--wood-deep)}
+.sched-item[data-accent="blue"]{--accent:var(--blue);--accent-soft:var(--blue-soft);--accent-deep:var(--blue-deep)}
+.sched-item[data-accent="violet"]{--accent:var(--violet);--accent-soft:var(--violet-soft);--accent-deep:var(--violet-deep)}
+.sched-item[data-accent="wine"]{--accent:var(--wine);--accent-soft:var(--wine-soft);--accent-deep:var(--wine-deep)}
+.sched-item:last-child{border-bottom:0}
+.sched-item[hidden]{display:none}
+.sched-time{
+  flex:none;font-size:10.5px;font-weight:800;color:var(--ink-2);
+  background:var(--cream-2);border-radius:6px;padding:2px 5px;margin-top:1px;
+  font-variant-numeric:tabular-nums;
+}
+.sched-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sched-tag{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sched-acct{
+  display:inline-flex;align-items:center;
+  font-size:10px;font-weight:800;line-height:1.5;letter-spacing:-.1px;
+  padding:1px 7px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent-deep);
+  white-space:nowrap;
+}
+.sched-next{
+  display:none;align-items:center;
+  font-size:10px;font-weight:800;line-height:1.5;letter-spacing:-.1px;
+  padding:1px 7px;border-radius:999px;
+  background:var(--green);color:#FFFDF9;white-space:nowrap;
+}
+.sched-title-text{font-size:13px;line-height:1.45;letter-spacing:-.3px;color:var(--ink)}
+.sched-item.past{opacity:.45}
+.sched-item.next .sched-next{display:inline-flex}
+.sched-item.next .sched-time{background:var(--green);color:#FFFDF9}
+.sched-item.next .sched-title-text{font-weight:700}
+
+.sched-checks{margin:8px 0 0;border-top:1px solid var(--line)}
+.sched-checks summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:11px 0 10px;
+  font-size:12px;font-weight:800;color:var(--ink-2);letter-spacing:-.1px;
+}
+.sched-checks summary::-webkit-details-marker{display:none}
+.sched-checks summary .chev{transition:transform .22s ease}
+.sched-checks[open] summary .chev{transform:rotate(180deg)}
+.sched-check-list{list-style:none;margin:0;padding:0 0 6px}
+.sched-check-list li{
+  position:relative;padding:0 0 0 12px;margin:0 0 7px;
+  font-size:12px;line-height:1.55;letter-spacing:-.2px;color:var(--ink-2);
+}
+.sched-check-list li:last-child{margin-bottom:0}
+.sched-check-list li::before{
+  content:"";position:absolute;left:0;top:.66em;
+  width:5px;height:5px;border-radius:50%;background:var(--wood);
+}
+.sched-note{font-size:11.5px;color:var(--muted);margin:10px 0 8px;line-height:1.5;letter-spacing:-.1px}
+
 /* ---------- install ---------- */
 .install{
   margin-top:16px;
@@ -459,6 +564,9 @@ body{
   .card-block{padding:8px 18px}
   .tl li{padding:12px 0}
   .tl-label{font-size:13.5px}
+  .sched-title{font-size:14.5px}
+  .sched-title-text{font-size:13.5px}
+  .sched-item{padding:11px 0}
 
   .install{max-width:640px;margin-left:auto;margin-right:auto}
   .refresh{max-width:320px;margin-left:auto;margin-right:auto}

@@ -1,7 +1,7 @@
 (() => {
   const $ = (sel, root = document) => root.querySelector(sel);
 
-  const state = { data: null, visitors: {} };
+  const state = { data: null, visitors: {}, schedFilter: "all" };
 
   /* ---------- helpers ---------- */
   const p2 = (n) => String(n).padStart(2, "0");
@@ -386,6 +386,129 @@
     $("#scheduleNote").textContent = nextText;
   }
 
+  /* ---------- 예약발행 ---------- */
+  const channelByKey = (d, key) => (d.channels || []).find((c) => c.rss === key || c.id === key);
+
+  // 예약 시각("HH:MM", KST)을 scheduledPosts.date 기준 밀리초로 변환
+  const schedMs = (item, sp) => {
+    const date = String(sp?.date || "").trim();
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(item?.time || "").trim());
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !m) return null;
+    const ms = Date.parse(`${date}T${m[1].padStart(2, "0")}:${m[2]}:00+09:00`);
+    return Number.isNaN(ms) ? null : ms;
+  };
+
+  // 지난 시각은 흐리게, 다음으로 돌아올 첫 예약 1건은 강조한다
+  const updateSchedTimes = (now = Date.now()) => {
+    const box = $("#scheduled");
+    if (!box) return;
+    let nextSet = false;
+    box.querySelectorAll(".sched-item").forEach((li) => {
+      const raw = li.dataset.ms || "";
+      const ms = Number(raw);
+      const has = raw !== "" && Number.isFinite(ms);
+      const past = has && ms < now;
+      li.classList.toggle("past", past);
+      let isNext = false;
+      if (has && !past && !nextSet && !li.hidden) {
+        isNext = true;
+        nextSet = true;
+      }
+      li.classList.toggle("next", isNext);
+    });
+  };
+
+  const applySchedFilter = () => {
+    const box = $("#scheduled");
+    if (!box) return;
+    const f = state.schedFilter || "all";
+    box.querySelectorAll(".sched-item").forEach((li) => {
+      li.hidden = f !== "all" && li.dataset.key !== f;
+    });
+    updateSchedTimes();
+  };
+
+  function renderScheduled(d) {
+    const box = $("#scheduled");
+    if (!box) return;
+    const sp = d.scheduledPosts;
+    if (!sp || !Array.isArray(sp.items) || !sp.items.length) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+
+    const total = Number.isFinite(Number(sp.total)) ? Number(sp.total) : sp.items.length;
+    const stamp = `${mmdd(sp.date)} · ${total}건`;
+    const upd = /(\d{1,2}:\d{2})/.exec(String(sp.updatedAt || ""));
+    const stampBasis = upd ? `${upd[1]} 기준` : "";
+
+    const counts = sp.counts && typeof sp.counts === "object" ? sp.counts : {};
+    const keys = Object.keys(counts).filter((k) => channelByKey(d, k));
+    if (state.schedFilter !== "all" && !keys.includes(state.schedFilter)) state.schedFilter = "all";
+
+    const chip = (key, label, count, accent) =>
+      `<button type="button" class="sched-filter" data-key="${esc(key)}" data-accent="${esc(accent)}" aria-pressed="${
+        (state.schedFilter || "all") === key
+      }"><i aria-hidden="true"></i>${esc(label)} <b>${esc(String(count))}</b></button>`;
+
+    const chips = [
+      chip("all", "전체", total, "all"),
+      ...keys.map((k) => {
+        const ch = channelByKey(d, k);
+        return chip(k, ch?.name || k, counts[k], ch?.accent || "green");
+      }),
+    ].join("");
+
+    const rows = sp.items
+      .map((it) => {
+        const ch = channelByKey(d, it.key);
+        const accent = ch?.accent || "green";
+        const account = it.account || ch?.name || it.key || "";
+        const ms = schedMs(it, sp);
+        return `<li class="sched-item" data-key="${esc(it.key || "")}" data-accent="${esc(accent)}"${
+          ms != null ? ` data-ms="${ms}"` : ""
+        }>
+          <span class="sched-time">${esc(it.time || "—")}</span>
+          <span class="sched-body">
+            <span class="sched-tag"><span class="sched-acct">${esc(account)}</span><span class="sched-next">다음 예약</span></span>
+            <span class="sched-title-text">${esc(it.title || "")}</span>
+          </span>
+        </li>`;
+      })
+      .join("");
+
+    const checks = Array.isArray(sp.checks) ? sp.checks.filter(Boolean) : [];
+    const checksHTML = checks.length
+      ? `<details class="sched-checks">
+          <summary><span>확인할 점 (${checks.length})</span><span class="chev" aria-hidden="true">${CHEV}</span></summary>
+          <ul class="sched-check-list">${checks.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+        </details>`
+      : "";
+
+    box.innerHTML = `
+      <div class="sched-head">
+        <h2 class="sched-title">📅 예약발행</h2>
+        <span class="sched-badge">${esc(stamp)}</span>
+        ${stampBasis ? `<span class="sched-stamp">${esc(stampBasis)}</span>` : ""}
+      </div>
+      <div class="sched-filters" role="group" aria-label="예약발행 채널 필터">${chips}</div>
+      <ul class="sched-list">${rows}</ul>
+      ${checksHTML}
+      ${sp.note ? `<p class="sched-note">${esc(sp.note)}</p>` : ""}`;
+
+    box.querySelectorAll(".sched-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.schedFilter = btn.dataset.key || "all";
+        box.querySelectorAll(".sched-filter").forEach((b) =>
+          b.setAttribute("aria-pressed", String((b.dataset.key || "all") === state.schedFilter))
+        );
+        applySchedFilter();
+      });
+    });
+    applySchedFilter();
+  }
+
   function render(d) {
     state.data = d;
     $("#pickleLine").textContent = d.hero_message || d.pickle_line || "오늘도 화이팅이에요!";
@@ -395,8 +518,10 @@
     renderKPIs(d);
     renderChips(d);
     renderChannels(d);
+    renderScheduled(d);
     renderSchedule(d);
     tickRelativeTimes();
+    updateSchedTimes();
   }
 
   function showError(msg) {
@@ -733,15 +858,20 @@
     }
 
     // 경과 시간 텍스트는 30초마다, 화면으로 돌아올 때마다 새로 계산한다
-    setInterval(() => tickRelativeTimes(), 30000);
+    setInterval(() => {
+      tickRelativeTimes();
+      updateSchedTimes();
+    }, 30000);
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) {
         tickRelativeTimes();
+        updateSchedTimes();
         autoRefresh();
       }
     });
     window.addEventListener("focus", () => {
       tickRelativeTimes();
+      updateSchedTimes();
       autoRefresh();
     });
 

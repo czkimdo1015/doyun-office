@@ -1,7 +1,7 @@
 # 도윤 오피스 · Doyun Office
 
 김도윤 님 전용 대시보드. **이슈킷 · 팝킷 · 라이프킷 · 필드픽 · 쇼비즈픽 · 옷도감 6개 채널**의 오늘 발행 시각과 편수,
-최신 글, 다가오는 운영 일정을 한 화면에서 봅니다. 모바일은 한 줄 카드, PC는 2열 카드로 보입니다.
+최신 글, 다가오는 운영 일정, 네이버 예약발행 목록을 한 화면에서 봅니다. 모바일은 한 줄 카드, PC는 2열 카드로 보입니다.
 
 - 주소: https://czkimdo1015.github.io/doyun-office/
 - 홈 화면에 추가하면 앱처럼 전체 화면으로 열립니다.
@@ -52,6 +52,7 @@ python3 scripts/refresh_from_rss.py --dry-run # 바뀔 내용만 미리 보기
 - `channels[].state_note` : 카드 안에 보여 줄 상태 설명
 - `channels[].posts` : 오늘 발행된 글 `[{ "date": "2026-12-17", "time": "08:58", "title": "…", "url": "…" }]` (늦은 시각부터)
 - `schedule` : `{ "date": "12/22", "time": "09:00", "label": "…" }` (`2027-06-06`처럼 연도가 바뀌면 연도까지)
+- `scheduledPosts` : 네이버 예약발행 목록 `{ "date": "2026-12-25", "updatedAt": "2026-12-25 01:25", "note": "…", "total": 25, "counts": { "<블로그 아이디>": 8, … }, "checks": ["…"], "items": [{ "time": "07:10", "account": "필드픽", "key": "sssssun_1004", "title": "…" }] }` (시간순, 지난 시각은 흐리게·다음 예약 1건은 강조)
 - `pickle_line` : 히어로 말풍선 문구 (`pickle_line_manual`이 있으면 스크립트가 그 문구를 씁니다)
 - `generated_at` : 갱신 시각 (ISO 8601, +09:00)
 
