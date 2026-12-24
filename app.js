@@ -389,6 +389,52 @@
   /* ---------- 예약발행 ---------- */
   const channelByKey = (d, key) => (d.channels || []).find((c) => c.rss === key || c.id === key);
 
+  // 제목 비교용 정규화: 유니코드 정규화 후 공백·따옴표·문장부호·기호(♥, ·, ., … 등)를 모두 지우고
+  // 소문자 영문·한글·숫자만 남긴다 (구형 WebView에서도 돌도록 유니코드 속성 이스케이프는 쓰지 않는다)
+  const normalizeTitle = (s) =>
+    String(s ?? "")
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]+/g, "");
+
+  // 예약발행 제목과 실제 발행된 글 제목이 같은 글인지 판정
+  const sameSchedTitle = (a, b) => {
+    const na = normalizeTitle(a);
+    const nb = normalizeTitle(b);
+    if (!na || !nb) return false;
+    if (na === nb) return true;
+    const shorter = Math.min(na.length, nb.length);
+    // 둘 다 12자 이상이면 한쪽이 다른 쪽을 포함(말줄임·부제 차이)해도 같은 글로 본다
+    if (shorter >= 12 && (na.includes(nb) || nb.includes(na))) return true;
+    // 앞 14자가 그대로 같으면(부호·말줄임 차이만 있는 경우) 같은 글로 본다
+    if (shorter >= 14 && na.slice(0, 14) === nb.slice(0, 14)) return true;
+    return false;
+  };
+
+  // 예약발행 글이 실시간 RSS 발행 목록에 이미 올라왔는지 판정한다.
+  // 해당 채널(item.key)의 글 중 scheduledPosts.date 이상 KST 날짜 글만 대상으로 삼는다
+  const isSchedPublished = (item, st = state) => {
+    const d = st?.data;
+    const sp = d?.scheduledPosts;
+    const key = item?.key;
+    if (!d || !sp || !key || !String(item?.title || "").trim()) return false;
+    const ch = channelByKey(d, key);
+    if (!ch) return false;
+    const schedDate = String(sp.date || "").trim();
+    const hasDate = /^\d{4}-\d{2}-\d{2}$/.test(schedDate);
+    for (const list of [ch.recent, ch.posts]) {
+      if (!Array.isArray(list)) continue;
+      for (const p of list) {
+        const title = String(p?.title || "").trim();
+        if (!title) continue;
+        const pd = String(p?.date || "").trim();
+        if (hasDate && pd && pd < schedDate) continue;
+        if (sameSchedTitle(item.title, title)) return true;
+      }
+    }
+    return false;
+  };
+
   // 예약 시각("HH:MM", KST)을 scheduledPosts.date 기준 밀리초로 변환
   const schedMs = (item, sp) => {
     const date = String(sp?.date || "").trim();
@@ -422,9 +468,13 @@
     const box = $("#scheduled");
     if (!box) return;
     const f = state.schedFilter || "all";
+    let shown = 0;
     box.querySelectorAll(".sched-item").forEach((li) => {
       li.hidden = f !== "all" && li.dataset.key !== f;
+      if (!li.hidden) shown += 1;
     });
+    const empty = box.querySelector(".sched-filter-empty");
+    if (empty) empty.hidden = !(f !== "all" && shown === 0);
     updateSchedTimes();
   };
 
@@ -438,13 +488,25 @@
     }
     box.hidden = false;
 
-    const total = Number.isFinite(Number(sp.total)) ? Number(sp.total) : sp.items.length;
+    // 이미 발행된 글은 실시간 RSS 발행 목록과 대조해 목록에서 빼고, 건수도 남은 글만 센다
+    const items = sp.items.filter((it) => !isSchedPublished(it, state));
+    const total = items.length;
     const stamp = `${mmdd(sp.date)} · ${total}건`;
     const upd = /(\d{1,2}:\d{2})/.exec(String(sp.updatedAt || ""));
     const stampBasis = upd ? `${upd[1]} 기준` : "";
 
+    // 칩 순서는 data.json의 counts(채널 순서)를 유지하고, 건수는 남은 항목에서 다시 센다
     const counts = sp.counts && typeof sp.counts === "object" ? sp.counts : {};
     const keys = Object.keys(counts).filter((k) => channelByKey(d, k));
+    for (const it of items) {
+      const k = it?.key;
+      if (k && !keys.includes(k) && channelByKey(d, k)) keys.push(k);
+    }
+    const remain = {};
+    for (const k of keys) remain[k] = 0;
+    for (const it of items) {
+      if (it?.key && Object.prototype.hasOwnProperty.call(remain, it.key)) remain[it.key] += 1;
+    }
     if (state.schedFilter !== "all" && !keys.includes(state.schedFilter)) state.schedFilter = "all";
 
     const chip = (key, label, count, accent) =>
@@ -456,11 +518,11 @@
       chip("all", "전체", total, "all"),
       ...keys.map((k) => {
         const ch = channelByKey(d, k);
-        return chip(k, ch?.name || k, counts[k], ch?.accent || "green");
+        return chip(k, ch?.name || k, remain[k], ch?.accent || "green");
       }),
     ].join("");
 
-    const rows = sp.items
+    const rows = items
       .map((it) => {
         const ch = channelByKey(d, it.key);
         const accent = ch?.accent || "green";
@@ -479,12 +541,18 @@
       .join("");
 
     const checks = Array.isArray(sp.checks) ? sp.checks.filter(Boolean) : [];
-    const checksHTML = checks.length
+    const checksHTML = total && checks.length
       ? `<details class="sched-checks">
           <summary><span>확인할 점 (${checks.length})</span><span class="chev" aria-hidden="true">${CHEV}</span></summary>
           <ul class="sched-check-list">${checks.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
         </details>`
       : "";
+
+    const bodyHTML = total
+      ? `<div class="sched-filters" role="group" aria-label="예약발행 채널 필터">${chips}</div>
+      <ul class="sched-list">${rows}</ul>
+      <p class="sched-empty sched-filter-empty" hidden>이 채널의 예약발행 글은 모두 발행됐어요.</p>`
+      : `<p class="sched-empty">오늘 예약발행 글이 모두 발행됐어요!</p>`;
 
     box.innerHTML = `
       <div class="sched-head">
@@ -492,8 +560,7 @@
         <span class="sched-badge">${esc(stamp)}</span>
         ${stampBasis ? `<span class="sched-stamp">${esc(stampBasis)}</span>` : ""}
       </div>
-      <div class="sched-filters" role="group" aria-label="예약발행 채널 필터">${chips}</div>
-      <ul class="sched-list">${rows}</ul>
+      ${bodyHTML}
       ${checksHTML}
       ${sp.note ? `<p class="sched-note">${esc(sp.note)}</p>` : ""}`;
 
@@ -748,6 +815,9 @@
         })
         .filter(Boolean)
         .sort((a, b) => b.ts - a.ts);
+
+      // 예약발행 목록과 대조할 수 있게 RSS에서 받은 최근 글 전체(KST 날짜 포함)를 남긴다
+      ch.recent = parsed.map(({ date, time, title, url }) => ({ date, time, title, url }));
 
       const todayPosts = parsed.filter((it) => it.date === todayStr);
       const nonTodayKeys = new Set(
