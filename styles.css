@@ -244,6 +244,25 @@ body{
 .visitor-chip b{font-weight:800;color:var(--accent-deep)}
 .visitor-chip.pending,.visitor-chip.failed{color:var(--muted);font-weight:600;background:var(--cream-2)}
 .visitor-chip.failed b{color:var(--muted)}
+
+/* ---------- 애드포스트 수익 ---------- */
+.revenue-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}
+.revenue-chip{
+  display:inline-flex;align-items:baseline;gap:4px;
+  font-size:10.5px;font-weight:700;color:var(--wood-deep);line-height:1.5;
+  background:var(--wood-soft);border-radius:6px;padding:1px 6px;
+  font-variant-numeric:tabular-nums;letter-spacing:-.1px;
+  white-space:nowrap;
+}
+.revenue-chip em{font-style:normal;font-weight:700;opacity:.75}
+.revenue-chip b{font-weight:800}
+.revenue-chip.muted{background:var(--cream-2);color:var(--muted);font-weight:600}
+.adpost-note{
+  margin:9px 2px 0;font-size:10.5px;font-weight:600;line-height:1.45;
+  color:var(--muted);letter-spacing:-.1px;
+}
+.adpost-note[hidden]{display:none}
+
 .head-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
 .count-pill{
   font-size:11px;font-weight:800;

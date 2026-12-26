@@ -177,15 +177,44 @@
     });
   };
 
-  // 오늘 발행된 글 중 가장 최근 시각과 채널
-  const latestToday = (channels) => {
-    let best = null;
-    for (const ch of channels) {
-      for (const t of postTimes(ch)) {
-        if (!best || t > best.time) best = { time: t, channel: ch.name };
-      }
+  /* ---------- 애드포스트 수익 ---------- */
+  const wonText = (n) => {
+    if (n == null || n === "" || !Number.isFinite(Number(n))) return "—";
+    return `${fmtNum(Number(n))}원`;
+  };
+
+  const adpostMonthLabel = (ap) => {
+    const m = /^(\d{4})-(\d{2})/.exec(String(ap?.month || ap?.latestDate || ""));
+    return m ? `${Number(m[2])}월` : "이번 달";
+  };
+
+  const adpostAccount = (d, ch) => {
+    const accounts = d?.adpost?.accounts;
+    if (!accounts || typeof accounts !== "object") return null;
+    for (const k of [ch?.rss, ch?.id]) {
+      if (k && accounts[k]) return accounts[k];
     }
-    return best;
+    return null;
+  };
+
+  // 상단 KPI: 6개 계정 애드포스트 수익 총합
+  const adpostKpi = (d) => {
+    const ap = d.adpost && typeof d.adpost === "object" ? d.adpost : null;
+    if (!ap) return { cls: "wood", label: "수익 총합", value: "—", sub: "수익 데이터 없음" };
+    const t = ap.total || {};
+    const monthLabel = adpostMonthLabel(ap);
+    const parts = [];
+    if (t.month != null) parts.push(`${monthLabel} 누적 ${wonText(t.month)}`);
+    if (t.cumulative != null && t.cumulative !== t.month) parts.push(`전체 ${wonText(t.cumulative)}`);
+    return {
+      cls: "wood",
+      label: ap.latestDate ? `수익 총합 (${mmdd(ap.latestDate)})` : "수익 총합",
+      value: t.yesterday != null ? `${fmtNum(Number(t.yesterday))}<small>원</small>` : "—",
+      sub: parts.join(" · ") || "—",
+      title: [ap.source, ap.updatedAt ? `업데이트 ${fmtFull(ap.updatedAt)}` : "", ap.note]
+        .filter(Boolean)
+        .join(" · "),
+    };
   };
 
   /* ---------- render ---------- */
@@ -216,8 +245,6 @@
       .sort((a, b) => (parseWhen(a.date, d.today)?.getTime() || 0) - (parseWhen(b.date, d.today)?.getTime() || 0));
     const next = schedule[0];
 
-    const last = latestToday(channels);
-
     const items = [
       {
         cls: "",
@@ -231,12 +258,7 @@
         value: `${totalToday}<small>편</small>`,
         sub: todaySub,
       },
-      {
-        cls: "wood",
-        label: "마지막 발행",
-        value: `${last ? esc(last.time) : "—"}`,
-        sub: last ? esc(last.channel) : "오늘 발행 전",
-      },
+      adpostKpi(d),
       {
         cls: "",
         label: "다음 일정",
@@ -247,6 +269,7 @@
 
     for (const it of items) {
       const card = el("div", `kpi ${it.cls}`);
+      if (it.title) card.title = it.title;
       card.append(el("div", "label", esc(it.label)), el("div", "value", it.value), el("div", "sub", it.sub));
       box.append(card);
     }
@@ -286,6 +309,25 @@
           failed ? "응답 없음" : isLive(ch) ? "오늘 발행 전" : esc(ch.state_note || ch.theme || "")
         }</span>`;
 
+    // 애드포스트 수익: 승인 계정은 어제·월 누적, 승인 전 계정은 은은하게 한 줄만
+    const apAccount = adpostAccount(d, ch);
+    const apMonthLabel = adpostMonthLabel(d.adpost);
+    let revenueRow = "";
+    if (apAccount && apAccount.status === "승인") {
+      revenueRow = `<span class="revenue-row">
+          <span class="revenue-chip"><em>어제</em><b>${esc(wonText(apAccount.yesterday))}</b></span>
+          <span class="revenue-chip"><em>${esc(apMonthLabel)} 누적</em><b>${esc(wonText(apAccount.month))}</b></span>
+        </span>`;
+    } else if (apAccount) {
+      revenueRow = `<span class="revenue-row">
+          <span class="revenue-chip muted">애드포스트 ${esc(apAccount.status || "승인 전")}</span>
+        </span>`;
+    } else if (d.adpost) {
+      revenueRow = `<span class="revenue-row">
+          <span class="revenue-chip muted">애드포스트 정보 없음</span>
+        </span>`;
+    }
+
     const head = el("button", "card-head");
     head.type = "button";
     head.setAttribute("aria-expanded", "false");
@@ -296,6 +338,7 @@
         <span class="meta">${esc(handleText)} · ${esc(ch.theme)}</span>
         <span class="times-row" aria-label="오늘 발행 시각">${timesRow}</span>
         <span class="visitor-row">${visitorChip(ch)}</span>
+        ${revenueRow}
       </span>
       <span class="head-right">
         <span class="count-pill">${esc(label)}</span>
@@ -585,6 +628,22 @@
     renderKPIs(d);
     renderChips(d);
     renderChannels(d);
+
+    const apNote = $("#adpostNote");
+    if (apNote) {
+      const ap = d.adpost && typeof d.adpost === "object" ? d.adpost : null;
+      if (ap) {
+        const bits = ["애드포스트 수익"];
+        if (ap.updatedAt) bits.push(`${fmtFull(ap.updatedAt)} 업데이트`);
+        if (ap.note) bits.push(ap.note);
+        apNote.textContent = bits.join(" · ");
+        apNote.hidden = false;
+      } else {
+        apNote.textContent = "";
+        apNote.hidden = true;
+      }
+    }
+
     renderScheduled(d);
     renderSchedule(d);
     tickRelativeTimes();

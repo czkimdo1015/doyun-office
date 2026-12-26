@@ -243,6 +243,56 @@
       "label": "주조기능장 2회차 필기 접수 알림 (접수 6/7~6/10)"
     }
   ],
+  "adpost": {
+    "latestDate": "2026-12-26",
+    "month": "2026-12",
+    "updatedAt": "2026-12-27T08:23:36+09:00",
+    "source": "애드포스트_수익현황.xlsx",
+    "note": "예상수익(원) 기준이며 최근 날짜는 나중에 바뀔 수 있음",
+    "total": {
+      "yesterday": 4134,
+      "month": 317135,
+      "cumulative": 317135
+    },
+    "accounts": {
+      "doyykim": {
+        "status": "승인",
+        "yesterday": 3435,
+        "month": 315089,
+        "cumulative": 315089
+      },
+      "doyy_k_": {
+        "status": "승인",
+        "yesterday": 699,
+        "month": 2046,
+        "cumulative": 2046
+      },
+      "bong_life": {
+        "status": "승인 전",
+        "yesterday": null,
+        "month": null,
+        "cumulative": null
+      },
+      "sssssun_1004": {
+        "status": "승인 전",
+        "yesterday": null,
+        "month": null,
+        "cumulative": null
+      },
+      "opallove1004": {
+        "status": "승인 전",
+        "yesterday": null,
+        "month": null,
+        "cumulative": null
+      },
+      "hdi_doy_k": {
+        "status": "승인 전",
+        "yesterday": null,
+        "month": null,
+        "cumulative": null
+      }
+    }
+  },
   "scheduledPosts": {
     "date": "2026-12-26",
     "updatedAt": "2026-12-26T09:17:52+09:00",
