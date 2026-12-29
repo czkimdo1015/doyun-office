@@ -1,4 +1,4 @@
-const CACHE = "doyun-office-v29";
+const CACHE = "doyun-office-v30";
 const SHELL = [
   "./",
   "./index.html",
