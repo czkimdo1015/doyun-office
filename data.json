@@ -244,28 +244,28 @@
     }
   ],
   "adpost": {
-    "latestDate": "2026-12-29",
+    "latestDate": "2026-12-30",
     "month": "2026-12",
-    "updatedAt": "2026-12-30T09:23:47+09:00",
+    "updatedAt": "2026-12-31T09:03:57+09:00",
     "source": "애드포스트_수익현황.xlsx",
     "note": "예상수익(원) 기준이며 최근 날짜는 나중에 바뀔 수 있음",
     "total": {
-      "yesterday": 2071,
-      "month": 323625,
-      "cumulative": 323625
+      "yesterday": 1745,
+      "month": 325370,
+      "cumulative": 325370
     },
     "accounts": {
       "doyykim": {
         "status": "승인",
-        "yesterday": 1943,
-        "month": 319664,
-        "cumulative": 319664
+        "yesterday": 1206,
+        "month": 320870,
+        "cumulative": 320870
       },
       "doyy_k_": {
         "status": "승인",
-        "yesterday": 128,
-        "month": 3961,
-        "cumulative": 3961
+        "yesterday": 539,
+        "month": 4500,
+        "cumulative": 4500
       },
       "bong_life": {
         "status": "승인 전",
