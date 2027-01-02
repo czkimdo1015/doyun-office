@@ -70,8 +70,25 @@
       "posts": []
     },
     {
-      "id": "bong_life",
+      "id": "hdi_doy_k",
       "no": 3,
+      "name": "옷도감",
+      "name_en": "Otdogam",
+      "rss": "hdi_doy_k",
+      "handle": "blog.naver.com/hdi_doy_k",
+      "theme": "여성 스타 패션 아이템",
+      "accent": "wine",
+      "url": "https://blog.naver.com/hdi_doy_k",
+      "state": "live",
+      "state_label": "운영 중",
+      "state_note": "",
+      "today_count": 0,
+      "post_label": "오늘 0편",
+      "posts": []
+    },
+    {
+      "id": "bong_life",
+      "no": 4,
       "name": "라이프킷",
       "name_en": "LifeKit",
       "rss": "bong_life",
@@ -113,7 +130,7 @@
     },
     {
       "id": "fieldpick",
-      "no": 4,
+      "no": 5,
       "name": "필드픽",
       "name_en": "FieldPick",
       "rss": "sssssun_1004",
@@ -149,7 +166,7 @@
     },
     {
       "id": "showbizpick",
-      "no": 5,
+      "no": 6,
       "name": "쇼비즈픽",
       "name_en": "ShowbizPick",
       "rss": "opallove1004",
@@ -182,23 +199,6 @@
           "url": "https://blog.naver.com/opallove1004/224521155591"
         }
       ]
-    },
-    {
-      "id": "hdi_doy_k",
-      "no": 6,
-      "name": "옷도감",
-      "name_en": "Otdogam",
-      "rss": "hdi_doy_k",
-      "handle": "blog.naver.com/hdi_doy_k",
-      "theme": "여성 스타 패션 아이템",
-      "accent": "wine",
-      "url": "https://blog.naver.com/hdi_doy_k",
-      "state": "live",
-      "state_label": "운영 중",
-      "state_note": "",
-      "today_count": 0,
-      "post_label": "오늘 0편",
-      "posts": []
     }
   ],
   "schedule": [
@@ -242,6 +242,12 @@
         "month": 0,
         "cumulative": 4500
       },
+      "hdi_doy_k": {
+        "status": "승인 전",
+        "yesterday": null,
+        "month": null,
+        "cumulative": null
+      },
       "bong_life": {
         "status": "승인 전",
         "yesterday": null,
@@ -259,12 +265,6 @@
         "yesterday": null,
         "month": null,
         "cumulative": null
-      },
-      "hdi_doy_k": {
-        "status": "승인 전",
-        "yesterday": null,
-        "month": null,
-        "cumulative": null
       }
     }
   },
@@ -276,10 +276,10 @@
     "counts": {
       "doyykim": 4,
       "doyy_k_": 4,
+      "hdi_doy_k": 4,
       "bong_life": 4,
       "sssssun_1004": 4,
-      "opallove1004": 4,
-      "hdi_doy_k": 4
+      "opallove1004": 4
     },
     "checks": [
       "2~5차 예약 24편 기준 (6개 채널 각 4편)",
